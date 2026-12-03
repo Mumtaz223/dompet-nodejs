@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dompet Mahasiswa Pro</title>
+    <style>
+        :root {
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --card-sub: #f8fafc;
+            --text: #0f172a;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --primary: #0f766e;
+            --primary-soft: #ccfbf1;
+            --indigo: #4f46e5;
+            --indigo-soft: #eef2ff;
+            --green: #16a34a;
+            --green-soft: #dcfce7;
+            --red: #dc2626;
+            --red-soft: #fee2e2;
+            --amber: #d97706;
+            --amber-soft: #fef3c7;
+        }
+        body.dark {
+            --bg: #090d16;
+            --card: #111827;
+            --card-sub: #1e293b;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --border: #1f2937;
+            --primary: #14b8a6;
+            --primary-soft: #134e4a;
+            --indigo: #818cf8;
+            --indigo-soft: #1e1b4b;
+            --green-soft: #052e16;
+            --red-soft: #450a0a;
+            --amber-soft: #451a03;
+        }
+
+        * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+        body { margin: 0; background: var(--bg); color: var(--text); transition: 0.2s; }
+
+        /* TOP NAVBAR */
+        .navbar {
+            background: var(--card); border-bottom: 1px solid var(--border);
+            padding: 10px 18px; display: flex; align-items: center; justify-content: space-between;
+            position: sticky; top: 0; z-index: 30; gap: 10px;
+        }
+        .nav-brand { display: flex; align-items: center; gap: 10px; }
+        .logo-box {
+            width: 34px; height: 34px; border-radius: 10px;
+            background: linear-gradient(135deg, #0f766e, #4f46e5);
+            color: #fff; font-weight: 800; font-size: 13px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .brand-name { font-weight: 800; font-size: 15px; letter-spacing: -0.2px; }
+        .role-tag {
+            font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+            background: var(--primary-soft); color: var(--primary);
+        }
+        .role-tag.guest { background: var(--amber-soft); color: var(--amber); }
+
+        .nav-actions { display: flex; align-items: center; gap: 7px; }
+        .month-select {
+            padding: 6px 9px; border-radius: 8px; border: 1px solid var(--border);
+            background: var(--card-sub); color: var(--text); font-size: 12px; font-weight: 600;
+        }
+        .nav-btn {
+            border: 1px solid var(--border); background: var(--card-sub); color: var(--text);
+            padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 600;
+            cursor: pointer; text-decoration: none; transition: 0.15s;
+        }
+        .nav-btn:hover { border-color: var(--primary); }
+        .nav-btn.danger { color: var(--red); }
+
+        /* MAIN CONTAINER */
+        .wrap { max-width: 1240px; margin: 0 auto; padding: 12px 16px; }
+
+        /* GUEST WARNING BAR */
+        .guest-banner {
+            background: var(--amber-soft); border: 1px solid #fcd34d; color: var(--amber);
+            padding: 7px 14px; border-radius: 10px; font-size: 12px; margin-bottom: 10px;
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+        }
+        .guest-upgrade-btn {
+            background: var(--amber); color: #fff; padding: 4px 10px; border-radius: 6px;
+            text-decoration: none; font-weight: 700; font-size: 11px;
+        }
+
+        /* 4-TAB NAVIGATION BAR */
+        .nav-tabs {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+            background: var(--card); border: 1px solid var(--border);
+            padding: 5px; border-radius: 12px; margin-bottom: 12px;
+        }
+        .tab-trigger {
+            border: none; background: transparent; color: var(--muted);
+            padding: 9px 8px; border-radius: 9px; font-size: 12px; font-weight: 700;
+            cursor: pointer; transition: 0.2s; display: flex; align-items: center; justify-content: center; gap: 6px;
+        }
+        .tab-trigger:hover { background: var(--card-sub); color: var(--text); }
+        .tab-trigger.active {
+            background: linear-gradient(135deg, #0f766e, #0d9488);
+            color: #fff; box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+        }
+        .pill-count {
+            background: #ef4444; color: #fff; font-size: 10px; padding: 1px 6px; border-radius: 999px;
+        }
+
+        .tab-pane { display: none; animation: fadeIn 0.2s ease; }
+        .tab-pane.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* KPI CARDS */
+        .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 12px; }
+        .kpi-card {
+            background: var(--card); border: 1px solid var(--border);
+            border-radius: 12px; padding: 12px 14px; transition: transform 0.15s;
+        }
+        .kpi-card:hover { transform: translateY(-2px); }
+        .kpi-lbl { font-size: 11px; color: var(--muted); font-weight: 600; display: block; margin-bottom: 3px; }
+        .kpi-num { font-size: 17px; font-weight: 800; }
+
+        /* DESKTOP SPLIT LAYOUT */
+        .grid-main { display: grid; grid-template-columns: 365px 1fr; gap: 12px; align-items: start; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+        .stack { display: flex; flex-direction: column; gap: 12px; }
+
+        .card {
+            background: var(--card); border: 1px solid var(--border);
+            border-radius: 14px; padding: 14px 16px;
+        }
+        .card-head {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--border); gap: 6px;
+        }
+        .card-title { margin: 0; font-size: 13px; font-weight: 800; }
+
+        /* WALLET CHIPS */
+        .wallet-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+        .w-box {
+            background: var(--card-sub); border: 1px solid var(--border);
+            border-radius: 10px; padding: 8px 9px; border-top: 3px solid var(--primary);
+            cursor: pointer; transition: 0.15s; text-align: left;
+        }
+        .w-box:hover { border-color: var(--primary); transform: translateY(-2px); }
+        .w-name { font-size: 10px; color: var(--muted); font-weight: 700; display: flex; justify-content: space-between; }
+        .w-bal { font-size: 12px; font-weight: 800; margin-top: 3px; display: block; }
+        .w-hint { font-size: 10px; color: var(--muted); margin-top: 6px; display: block; }
+
+        /* PROGRESS BAR */
+        .bar-track { width: 100%; height: 9px; background: var(--border); border-radius: 999px; overflow: hidden; margin: 7px 0; }
+        .bar-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
+        .sub-meta { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
+        .insight-pill {
+            margin-top: 8px; padding: 7px 10px; border-radius: 8px; font-size: 11px;
+            background: var(--indigo-soft); color: var(--indigo); font-weight: 600;
+        }
+
+        /* INTERACTIVE SVG DONUT */
+        .donut-area { display: flex; align-items: center; gap: 14px; position: relative; }
+        .donut-center-tip {
+            font-size: 11px; color: var(--muted); margin-top: 6px; min-height: 16px; font-weight: 600;
+        }
+        .legend-col { flex: 1; display: flex; flex-direction: column; gap: 5px; font-size: 11px; }
+        .leg-row { display: flex; justify-content: space-between; align-items: center; cursor: pointer; padding: 2px 4px; border-radius: 5px; }
+        .leg-row:hover { background: var(--card-sub); }
+        .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 6px; }
+
+        /* FORMS & INPUTS */
+        .inp {
+            width: 100%; padding: 8px 10px; border: 1px solid var(--border);
+            background: var(--card-sub); color: var(--text); border-radius: 8px;
+            font-size: 12px; outline: none;
+        }
+        .inp:focus { border-color: var(--primary); }
+        .btn {
+            border: none; border-radius: 8px; padding: 8px 13px; font-size: 12px;
+            font-weight: 700; cursor: pointer; transition: 0.15s; text-decoration: none; display: inline-block; text-align: center;
+        }
+        .btn-primary { background: var(--primary); color: #fff; }
+        .btn-indigo { background: var(--indigo); color: #fff; }
+        .btn-green { background: var(--green); color: #fff; }
+        .btn-amber { background: var(--amber); color: #fff; }
+        .btn-soft { background: var(--primary-soft); color: var(--primary); padding: 5px 9px; font-size: 11px; }
+        .btn-outline { background: var(--card-sub); border: 1px solid var(--border); color: var(--text); padding: 4px 8px; font-size: 11px; }
+        .btn-del { color: var(--red); }
+
+        .tx-form { display: grid; grid-template-columns: 120px 1fr 115px 115px 105px 105px auto; gap: 7px; margin-bottom: 10px; }
+
+        /* TABLE SCROLLABLE */
+        .scroll-box { max-height: 335px; overflow-y: auto; border: 1px solid var(--border); border-radius: 10px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--border); font-size: 12px; }
+        th { background: var(--card-sub); position: sticky; top: 0; color: var(--muted); font-weight: 700; z-index: 4; }
+        .badge { padding: 3px 8px; border-radius: 999px; font-size: 10px; font-weight: 700; }
+        .b-in { background: var(--green-soft); color: var(--green); }
+        .b-out { background: var(--red-soft); color: var(--red); }
+        .b-trf { background: var(--indigo-soft); color: var(--indigo); }
+        .b-warn { background: var(--amber-soft); color: var(--amber); }
+
+        /* GOAL CARDS (TABUNGAN) */
+        .goal-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(295px, 1fr)); gap: 10px; max-height: 440px; overflow-y: auto; }
+        .goal-card {
+            background: var(--card-sub); border: 1px solid var(--border);
+            border-radius: 12px; padding: 12px 14px;
+        }
+        .est-badge {
+            margin-top: 7px; font-size: 11px; padding: 5px 8px; border-radius: 7px;
+            background: var(--primary-soft); color: var(--primary); font-weight: 600;
+        }
+
+        /* LIST ITEMS (TAGIHAN & KASBON DENGAN PROGRESS CICILAN) */
+        .item-list { display: flex; flex-direction: column; gap: 9px; max-height: 390px; overflow-y: auto; }
+        .list-card {
+            background: var(--card-sub); border: 1px solid var(--border);
+            border-radius: 11px; padding: 11px 13px;
+        }
+        .list-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+        .list-actions { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 8px; }
+
+        /* MODAL */
+        .modal-bg {
+            display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(3px); z-index: 50; align-items: center; justify-content: center; padding: 16px;
+        }
+        .modal-bg.open { display: flex; }
+        .modal-box {
+            background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+            width: 100%; max-width: 400px; padding: 20px; box-shadow: 0 25px 45px rgba(0,0,0,0.2);
+        }
+        .modal-box h3 { margin: 0 0 14px; font-size: 15px; }
+        .fg { margin-bottom: 11px; }
+        .fg label { display: block; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+        .m-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+        .chips { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+
+        /* TOAST */
+        .toast {
+            position: fixed; bottom: 18px; right: 18px; background: #0f172a; color: #fff;
+            padding: 10px 16px; border-radius: 10px; font-size: 12px; font-weight: 700;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.25); z-index: 60; animation: fadeToast 3.5s forwards;
+        }
+        @keyframes fadeToast { 0%, 82% { opacity: 1; } 100% { opacity: 0; pointer-events: none; } }
+
+        /* RESPONSIVE HP */
+        @media (max-width: 960px) {
+            .wrap { padding: 10px 12px; }
+            .kpi-row { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+            .kpi-num { font-size: 14px; }
+            .nav-tabs { gap: 4px; padding: 4px; }
+            .tab-trigger { font-size: 11px; padding: 8px 4px; flex-direction: column; gap: 2px; }
+            .grid-main, .grid-2 { grid-template-columns: 1fr; }
+            .tx-form { grid-template-columns: 1fr 1fr; }
+            .tx-form .span-all { grid-column: span 2; }
+            .scroll-box { max-height: 240px; }
+            .brand-name { display: none; }
+        }
+
+        /* PRINT PDF MODE */
+        @media print {
+            .navbar, .guest-banner, .nav-tabs, .no-print { display: none !important; }
+            .tab-pane { display: block !important; }
+            body { background: #fff; color: #000; }
+            .card { border: 1px solid #ccc; box-shadow: none; margin-bottom: 12px; }
+            .scroll-box { max-height: none; overflow: visible; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="nav-brand">
+        <div class="logo-box">DM</div>
+        <span class="brand-name">Dompet Mahasiswa Pro</span>
+        <span class="role-tag <%= user.isGuest ? 'guest' : '' %>">
+            <%= user.isGuest ? 'Mode Guest' : user.nama %>
+        </span>
+    </div>
+    <div class="nav-actions">
+        <form method="GET" action="/" style="margin:0;">
+            <input type="hidden" name="tab" value="<%= activeTab %>">
+            <select name="bulan" class="month-select" onchange="this.form.submit()">
+                <% availableMonths.forEach(m => { %>
+                    <option value="<%= m %>" <%= m === selectedMonth ? 'selected' : '' %>>Periode: <%= m %></option>
+                <% }) %>
+            </select>
+        </form>
+        <button type="button" class="nav-btn" id="themeBtn" onclick="toggleTheme()">Gelap</button>
+        <a href="/logout" class="nav-btn danger">Keluar</a>
+    </div>
+</nav>
+
+<div class="wrap">
+    <% if (user.isGuest) { %>
+    <div class="guest-banner">
+        <span><strong>Mode Guest Aktif:</strong> Data hanya disimpan sementara dan akan hilang saat keluar.</span>
+        <a href="/auth?mode=register&upgrade=1" class="guest-upgrade-btn">Simpan Permanen (Daftar Akun)</a>
+    </div>
+    <% } %>
+
+    <!-- 4 MENU TAB UTAMA -->
+    <div class="nav-tabs">
+        <button type="button" class="tab-trigger <%= activeTab === 'ringkasan' ? 'active' : '' %>" onclick="openTab('ringkasan', this)">
+            Ringkasan & Transaksi
+        </button>
+        <button type="button" class="tab-trigger <%= activeTab === 'tabungan' ? 'active' : '' %>" onclick="openTab('tabungan', this)">
+            Target Nabung (<%= savingsGoals.filter(g => g.status === 'Aktif').length %>)
+        </button>
+        <button type="button" class="tab-trigger <%= activeTab === 'tagihan' ? 'active' : '' %>" onclick="openTab('tagihan', this)">
+            Tagihan & Kasbon
+            <% if (unpaidBillsCount + unpaidDebtsCount > 0) { %>
+                <span class="pill-count"><%= unpaidBillsCount + unpaidDebtsCount %></span>
+            <% } %>
+        </button>
+        <button type="button" class="tab-trigger <%= activeTab === 'laporan' ? 'active' : '' %>" onclick="openTab('laporan', this)">
+            Laporan & Profil
+        </button>
+    </div>
+
+    <!-- ==================================================== -->
+    <!-- TAB 1: RINGKASAN, MULTI-DOMPET, & TRANSAKSI          -->
+    <!-- ==================================================== -->
+    <div id="pane-ringkasan" class="tab-pane <%= activeTab === 'ringkasan' ? 'active' : '' %>">
+        <div class="kpi-row">
+            <div class="kpi-card">
+                <span class="kpi-lbl">Pemasukan (<%= selectedMonth %>)</span>
+                <span class="kpi-num" style="color:var(--green);">Rp <%= masukBulanIni.toLocaleString('id-ID') %></span>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-lbl">Pengeluaran (<%= selectedMonth %>)</span>
+                <span class="kpi-num" style="color:var(--red);">Rp <%= keluarBulanIni.toLocaleString('id-ID') %></span>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-lbl">Dialokasikan ke Tabungan</span>
+                <span class="kpi-num" style="color:var(--indigo);">Rp <%= totalTabunganAktif.toLocaleString('id-ID') %></span>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-lbl">Sisa Saldo Bebas</span>
+                <span class="kpi-num" style="color:var(--primary);">Rp <%= sisaSaldoBebas.toLocaleString('id-ID') %></span>
+            </div>
+        </div>
+
+        <div class="grid-main">
+            <!-- KIRI: Multi-Dompet, Budget, & Grafik Interaktif -->
+            <div class="stack">
+                <div class="card">
+                    <div class="card-head">
+                        <h3 class="card-title">Sumber Dana (Multi-Dompet)</h3>
+                        <div style="display:flex;gap:5px;" class="no-print">
+                            <button type="button" class="btn btn-outline" onclick="openAdjustWallet(1, <%= walletBalances[1] || 0 %>)">Ubah Saldo</button>
+                            <button type="button" class="btn btn-soft" onclick="openModal('modalTransfer')">⇄ Transfer</button>
+                        </div>
+                    </div>
+                    <div class="wallet-grid">
+                        <% wallets.forEach(w => { const bal = walletBalances[w.id] || 0; %>
+                        <button type="button" class="w-box" style="border-top-color:<%= w.warna %>;" onclick="openAdjustWallet(<%= w.id %>, <%= bal %>)" title="Klik untuk ubah saldo <%= w.nama %>">
+                            <span class="w-name"><%= w.nama %> <span>✎</span></span>
+                            <span class="w-bal">Rp <%= bal.toLocaleString('id-ID') %></span>
+                        </button>
+                        <% }) %>
+                    </div>
+                    <span class="w-hint no-print">Klik salah satu kotak dompet untuk mengisi atau mengubah saldonya.</span>
+                </div>
+
+                <div class="card">
+                    <div class="card-head">
+                        <h3 class="card-title">Batas Pengeluaran Bulanan</h3>
+                        <button type="button" class="btn btn-soft no-print" onclick="openModal('modalBudget')">Atur Limit</button>
+                    </div>
+                    <%
+                        const bPct = Math.min(100, Math.round((keluarBulanIni / budgetLimit) * 100));
+                        const bCol = bPct > 90 ? 'var(--red)' : (bPct > 70 ? 'var(--amber)' : 'var(--green)');
+                    %>
+                    <div class="sub-meta">
+                        <span>Terpakai: <strong>Rp <%= keluarBulanIni.toLocaleString('id-ID') %></strong></span>
+                        <span>Limit: Rp <%= budgetLimit.toLocaleString('id-ID') %> (<%= bPct %>%)</span>
+                    </div>
+                    <div class="bar-track">
+                        <div class="bar-fill" style="width:<%= bPct %>%; background:<%= bCol %>;"></div>
+                    </div>
+                    <div class="insight-pill"><%= momInsight %></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-head">
+                        <h3 class="card-title">Proporsi Pengeluaran</h3>
+                    </div>
+                    <div class="donut-area">
+                        <svg width="86" height="86" viewBox="0 0 36 36" id="donutSvg"></svg>
+                        <div class="legend-col" id="donutLegend"></div>
+                    </div>
+                    <div class="donut-center-tip" id="donutHoverInfo">Arahkan kursor / ketuk kategori untuk detail nominal</div>
+                </div>
+            </div>
+
+            <!-- KANAN: Input Cepat & Tabel Riwayat -->
+            <div class="card">
+                <div class="card-head">
+                    <h3 class="card-title">Catat & Riwayat Transaksi (<%= selectedMonth %>)</h3>
+                    <div style="display:flex;gap:6px;" class="no-print">
+                        <input type="text" id="liveSearch" onkeyup="filterTx()" placeholder="Cari catatan..." class="inp" style="width:145px;padding:5px 8px;">
+                        <select id="liveType" onchange="filterTx()" class="inp" style="width:auto;padding:5px 8px;">
+                            <option value="">Semua</option>
+                            <option value="Pemasukan">Masuk</option>
+                            <option value="Pengeluaran">Keluar</option>
+                            <option value="Transfer">Transfer</option>
+                            <option value="Tabungan Masuk">Setor Tabungan</option>
+                            <option value="Tabungan Keluar">Ambil Tabungan</option>
+                        </select>
+                    </div>
+                </div>
+
+                <form method="POST" action="/transaksi/tambah" class="tx-form no-print">
+                    <input type="date" name="tanggal" value="<%= hariIni %>" class="inp" required>
+                    <input type="text" name="keterangan" placeholder="Keterangan (misal: Uang saku)" class="inp span-all" required>
+                    <select name="walletId" class="inp">
+                        <% wallets.forEach(w => { %>
+                            <option value="<%= w.id %>"><%= w.nama %></option>
+                        <% }) %>
+                    </select>
+                    <select name="kategori" class="inp">
+                        <option value="Makan & Minum">Makan & Minum</option>
+                        <option value="Transportasi">Transportasi</option>
+                        <option value="Kuliah">Kuliah</option>
+                        <option value="Hiburan">Hiburan</option>
+                        <option value="Uang Saku">Uang Saku</option>
+                        <option value="Lainnya">Lainnya</option>
+                    </select>
+                    <select name="jenis" class="inp">
+                        <option value="Pengeluaran">Pengeluaran</option>
+                        <option value="Pemasukan">Pemasukan</option>
+                    </select>
+                    <input type="number" name="nominal" min="1" placeholder="Nominal" class="inp" required>
+                    <button type="submit" class="btn btn-primary span-all">+ Simpan</button>
+                </form>
+
+                <div class="scroll-box">
+                    <table id="txTable">
+                        <thead>
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>Keterangan</th>
+                                <th>Dompet</th>
+                                <th>Jenis</th>
+                                <th>Nominal</th>
+                                <th class="no-print">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% if (transactions.length === 0) { %>
+                            <tr><td colspan="6" style="text-align:center;color:var(--muted);padding:24px;">Belum ada transaksi. Silakan tambah pemasukan/pengeluaran atau atur saldo dompet.</td></tr>
+                            <% } %>
+                            <% transactions.forEach(t => { 
+                                const wObj = wallets.find(w => w.id === t.walletId);
+                                const badgeClass = (t.jenis === 'Pemasukan' || t.jenis === 'Tabungan Keluar') ? 'b-in' : (t.jenis === 'Pengeluaran' ? 'b-out' : 'b-trf');
+                            %>
+                            <tr data-search="<%= (t.keterangan + ' ' + t.kategori).toLowerCase() %>" data-jenis="<%= t.jenis %>">
+                                <td><%= t.tanggal.split('-').reverse().join('/') %></td>
+                                <td>
+                                    <strong><%= t.keterangan %></strong><br>
+                                    <span style="font-size:10px;color:var(--muted);"><%= t.kategori %></span>
+                                </td>
+                                <td><%= wObj ? wObj.nama : '-' %></td>
+                                <td><span class="badge <%= badgeClass %>"><%= t.jenis %></span></td>
+                                <td><strong>Rp <%= t.nominal.toLocaleString('id-ID') %></strong></td>
+                                <td class="no-print" style="white-space:nowrap;">
+                                    <% if (t.jenis === 'Pemasukan' || t.jenis === 'Pengeluaran') { %>
+                                    <button type="button" class="btn btn-outline" onclick='openEditModal(<%- JSON.stringify(t) %>)'>Edit</button>
+                                    <% } %>
+                                    <a href="/transaksi/hapus/<%= t.id %>" class="btn btn-outline btn-del" onclick="return confirm('Hapus catatan riwayat ini?')">Hapus</a>
+                                </td>
+                            </tr>
+                            <% }) %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================================================== -->
+    <!-- TAB 2: TARGET NABUNG (SETOR & TARIK BEBAS + DOMPET)  -->
+    <!-- ==================================================== -->
+    <div id="pane-tabungan" class="tab-pane <%= activeTab === 'tabungan' ? 'active' : '' %>">
+        <div class="card">
+            <div class="card-head">
+                <h3 class="card-title">Target Nabung Barang & Kalkulator Harian</h3>
+                <button type="button" class="btn btn-primary no-print" onclick="openModal('modalNewGoal')">+ Buat Target Nabung</button>
+            </div>
+
+            <div class="goal-cards">
+                <% if (savingsGoals.length === 0) { %>
+                    <div style="color:var(--muted);font-size:12px;padding:20px;">Belum ada target nabung. Klik tombol <strong>+ Buat Target Nabung</strong> untuk mulai menargetkan barang impianmu.</div>
+                <% } %>
+                <% savingsGoals.forEach(g => { 
+                    const pct = Math.min(100, Math.round((g.terkumpul / g.target) * 100));
+                    const sisa = Math.max(0, g.target - g.terkumpul);
+                    const penuh = g.terkumpul >= g.target;
+                    let estimasiText = '';
+                    if (g.status === 'Aktif' && !penuh && g.target_tanggal) {
+                        const diffDays = Math.ceil((new Date(g.target_tanggal) - new Date()) / 86400000);
+                        if (diffDays > 0) {
+                            const perHari = Math.ceil(sisa / diffDays);
+                            estimasiText = `Sisa ${diffDays} hari → Nabung Rp ${perHari.toLocaleString('id-ID')}/hari`;
+                        } else {
+                            estimasiText = 'Sudah melewati target tanggal beli';
+                        }
+                    }
+                %>
+                <div class="goal-card">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                        <strong style="font-size:14px;"><%= g.nama_barang %></strong>
+                        <span class="badge <%= g.status === 'Tercapai' ? 'b-in' : (penuh ? 'b-trf' : 'b-warn') %>">
+                            <%= g.status === 'Tercapai' ? 'Sudah Dibeli' : (penuh ? 'Siap Dibeli!' : pct + '%') %>
+                        </span>
+                    </div>
+
+                    <div class="bar-track" style="margin:9px 0;">
+                        <div class="bar-fill" style="width:<%= pct %>%; background:<%= penuh ? 'var(--green)' : 'var(--indigo)' %>;"></div>
+                    </div>
+
+                    <div class="sub-meta">
+                        <span>Terkumpul: <strong>Rp <%= g.terkumpul.toLocaleString('id-ID') %></strong></span>
+                        <span>Target: Rp <%= g.target.toLocaleString('id-ID') %></span>
+                    </div>
+
+                    <% if (estimasiText) { %>
+                        <div class="est-badge"><%= estimasiText %></div>
+                    <% } %>
+
+                    <% if (g.status === 'Aktif') { %>
+                    <div style="display:flex;gap:5px;margin-top:10px;flex-wrap:wrap;" class="no-print">
+                        <% if (!penuh) { %>
+                            <button type="button" class="btn btn-green" style="flex:1;" onclick="openSetorModal(<%= g.id %>, '<%= g.nama_barang %>', <%= sisa %>)">+ Setor</button>
+                        <% } else { %>
+                            <button type="button" class="btn btn-indigo" style="flex:1;" onclick="openCairkanModal(<%= g.id %>, '<%= g.nama_barang %>', <%= g.terkumpul %>)">Beli Barang</button>
+                        <% } %>
+                        <% if (g.terkumpul > 0) { %>
+                            <button type="button" class="btn btn-outline" onclick="openTarikModal(<%= g.id %>, '<%= g.nama_barang %>', <%= g.terkumpul %>)">- Ambil</button>
+                        <% } %>
+                        <a href="/tabungan/hapus/<%= g.id %>" class="btn btn-outline btn-del" onclick="return confirm('Hapus target ini?')">Hapus</a>
+                    </div>
+                    <% } %>
+                </div>
+                <% }) %>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================================================== -->
+    <!-- TAB 3: TAGIHAN RUTIN & UTANG-PIUTANG (BERTAHAP)      -->
+    <!-- ==================================================== -->
+    <div id="pane-tagihan" class="tab-pane <%= activeTab === 'tagihan' ? 'active' : '' %>">
+        <div class="grid-2">
+            <!-- KIRI: Tagihan Rutin (Bisa Cicil / Bayar Bertahap) -->
+            <div class="card">
+                <div class="card-head">
+                    <h3 class="card-title">Pengingat Tagihan Rutin</h3>
+                    <button type="button" class="btn btn-soft no-print" onclick="openModal('modalNewBill')">+ Tagihan</button>
+                </div>
+                <div class="item-list">
+                    <% if (bills.length === 0) { %>
+                        <div style="color:var(--muted);font-size:12px;">Belum ada daftar tagihan rutin.</div>
+                    <% } %>
+                    <% bills.forEach(b => { 
+                        const sisaBill = Math.max(0, b.nominal - b.terbayar);
+                        const pctBill = Math.min(100, Math.round((b.terbayar / b.nominal) * 100));
+                        const daysLeft = Math.ceil((new Date(b.jatuh_tempo) - new Date()) / 86400000);
+                        const urgent = b.status !== 'Lunas' && daysLeft <= 3;
+                    %>
+                    <div class="list-card">
+                        <div class="list-top">
+                            <div>
+                                <strong style="font-size:13px;"><%= b.nama %></strong>
+                                <div style="font-size:11px;color:var(--muted);margin-top:2px;">
+                                    Jatuh tempo: <%= b.jatuh_tempo.split('-').reverse().join('/') %>
+                                    <% if (urgent) { %>
+                                        <span class="badge b-out" style="margin-left:4px;">Segera Bayar!</span>
+                                    <% } %>
+                                </div>
+                            </div>
+                            <span class="badge <%= b.status === 'Lunas' ? 'b-in' : (b.status === 'Cicilan' ? 'b-trf' : 'b-warn') %>">
+                                <%= b.status %> (<%= pctBill %>%)
+                            </span>
+                        </div>
+
+                        <div class="bar-track" style="height:7px;margin:7px 0;">
+                            <div class="bar-fill" style="width:<%= pctBill %>%; background:<%= b.status === 'Lunas' ? 'var(--green)' : 'var(--primary)' %>;"></div>
+                        </div>
+
+                        <div class="sub-meta">
+                            <span>Terbayar: <strong>Rp <%= b.terbayar.toLocaleString('id-ID') %></strong></span>
+                            <span>Total: Rp <%= b.nominal.toLocaleString('id-ID') %></span>
+                        </div>
+
+                        <div class="list-actions no-print">
+                            <% if (b.status !== 'Lunas') { %>
+                                <button type="button" class="btn btn-primary" style="padding:5px 10px;font-size:11px;" onclick="openBayarBill(<%= b.id %>, '<%= b.nama %>', <%= sisaBill %>)">
+                                    Bayar / Cicil (Sisa Rp <%= sisaBill.toLocaleString('id-ID') %>)
+                                </button>
+                            <% } %>
+                            <a href="/tagihan/hapus/<%= b.id %>" class="btn btn-outline btn-del" onclick="return confirm('Hapus tagihan ini?')">Hapus</a>
+                        </div>
+                    </div>
+                    <% }) %>
+                </div>
+            </div>
+
+            <!-- KANAN: Catatan Utang & Piutang Teman (Bisa Tambah & Cicil Bertahap) -->
+            <div class="card">
+                <div class="card-head">
+                    <h3 class="card-title">Catatan Utang & Piutang Teman</h3>
+                    <button type="button" class="btn btn-soft no-print" onclick="openModal('modalNewDebt')">+ Catat Kasbon</button>
+                </div>
+                <div class="item-list">
+                    <% if (debts.length === 0) { %>
+                        <div style="color:var(--muted);font-size:12px;">Belum ada catatan utang atau piutang teman.</div>
+                    <% } %>
+                    <% debts.forEach(d => { 
+                        const sisaDebt = Math.max(0, d.nominal - d.terbayar);
+                        const pctDebt = Math.min(100, Math.round((d.terbayar / d.nominal) * 100));
+                    %>
+                    <div class="list-card">
+                        <div class="list-top">
+                            <div>
+                                <span class="badge <%= d.tipe === 'Piutang' ? 'b-in' : 'b-out' %>"><%= d.tipe %></span>
+                                <strong style="font-size:13px;margin-left:4px;"><%= d.nama_teman %></strong>
+                                <div style="font-size:11px;color:var(--muted);margin-top:2px;"><%= d.keterangan %></div>
+                            </div>
+                            <span class="badge <%= d.status === 'Lunas' ? 'b-in' : (d.status === 'Cicilan' ? 'b-trf' : 'b-warn') %>">
+                                <%= d.status %> (<%= pctDebt %>%)
+                            </span>
+                        </div>
+
+                        <div class="bar-track" style="height:7px;margin:7px 0;">
+                            <div class="bar-fill" style="width:<%= pctDebt %>%; background:<%= d.status === 'Lunas' ? 'var(--green)' : 'var(--indigo)' %>;"></div>
+                        </div>
+
+                        <div class="sub-meta">
+                            <span><%= d.tipe === 'Piutang' ? 'Diterima' : 'Dibayar' %>: <strong>Rp <%= d.terbayar.toLocaleString('id-ID') %></strong></span>
+                            <span>Total: Rp <%= d.nominal.toLocaleString('id-ID') %></span>
+                        </div>
+
+                        <div class="list-actions no-print">
+                            <% if (d.status !== 'Lunas') { %>
+                                <button type="button" class="btn btn-green" style="padding:5px 10px;font-size:11px;" onclick="openBayarDebt(<%= d.id %>, '<%= d.nama_teman %>', '<%= d.tipe %>', <%= sisaDebt %>)">
+                                    <%= d.tipe === 'Piutang' ? 'Terima Cicilan' : 'Bayar Cicilan' %> (Sisa Rp <%= sisaDebt.toLocaleString('id-ID') %>)
+                                </button>
+                            <% } %>
+                            <button type="button" class="btn btn-outline" onclick="openTopupDebt(<%= d.id %>, '<%= d.nama_teman %>', '<%= d.tipe %>')">+ Tambah Nominal</button>
+                            <a href="/kasbon/hapus/<%= d.id %>" class="btn btn-outline btn-del" onclick="return confirm('Hapus catatan ini?')">Hapus</a>
+                        </div>
+                    </div>
+                    <% }) %>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================================================== -->
+    <!-- TAB 4: LAPORAN CETAK & PENGATURAN PROFIL             -->
+    <!-- ==================================================== -->
+    <div id="pane-laporan" class="tab-pane <%= activeTab === 'laporan' ? 'active' : '' %>">
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-head">
+                    <h3 class="card-title">Cetak & Ekspor Laporan Keuangan</h3>
+                </div>
+                <p style="font-size:12px;color:var(--muted);line-height:1.5;margin-top:0;">
+                    Unduh rekap transaksi periode <strong><%= selectedMonth %></strong> ke dalam file spreadsheet atau cetak menjadi laporan PDF rapi.
+                </p>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;">
+                    <button type="button" class="btn btn-primary" onclick="window.print()">Cetak Laporan (PDF)</button>
+                    <button type="button" class="btn btn-indigo" onclick="exportCSV()">Download Excel (.CSV)</button>
+                </div>
+
+                <div style="border-top:1px solid var(--border);padding-top:14px;">
+                    <strong style="font-size:12px;display:block;margin-bottom:6px;">Zona Reset Data Bulanan</strong>
+                    <form method="POST" action="/data/reset-bulan" onsubmit="return confirm('Yakin ingin menghapus seluruh transaksi bulan ini?')">
+                        <button type="submit" class="btn btn-outline btn-del">Reset Transaksi Bulan Ini</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-head">
+                    <h3 class="card-title">Informasi & Pengaturan Akun</h3>
+                </div>
+                <% if (user.isGuest) { %>
+                    <p style="font-size:12px;color:var(--muted);line-height:1.5;">
+                        Kamu sedang menggunakan <strong>Mode Guest</strong>. Daftarkan akun agar seluruh catatan dompet, tabungan, dan tagihan tersimpan permanen.
+                    </p>
+                    <a href="/auth?mode=register&upgrade=1" class="btn btn-primary">Daftar & Pindahkan Data Guest</a>
+                <% } else { %>
+                    <form method="POST" action="/profil/update">
+                        <div class="fg">
+                            <label>Username (Tidak dapat diubah)</label>
+                            <input type="text" value="<%= user.username %>" class="inp" disabled>
+                        </div>
+                        <div class="fg">
+                            <label>Nama Lengkap</label>
+                            <input type="text" name="nama" value="<%= user.nama %>" class="inp" required>
+                        </div>
+                        <div class="fg">
+                            <label>Ganti Password Baru (Kosongkan jika tidak diganti)</label>
+                            <input type="password" name="password_baru" placeholder="Masukkan password baru" class="inp">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Simpan Perubahan Profil</button>
+                    </form>
+                <% } %>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==================================================== -->
+<!-- KUMPULAN MODAL POP-UP INTERAKTIF                     -->
+<!-- ==================================================== -->
+
+<!-- Modal Sesuaikan Saldo Dompet -->
+<div class="modal-bg" id="modalAdjustWallet">
+    <div class="modal-box">
+        <h3>Atur Saldo Sumber Dana</h3>
+        <form method="POST" action="/dompet/sesuaikan">
+            <div class="fg">
+                <label>Pilih Dompet</label>
+                <select name="walletId" id="adjWalletSelect" class="inp" onchange="syncWalletBal()">
+                    <% wallets.forEach(w => { %>
+                        <option value="<%= w.id %>" data-bal="<%= walletBalances[w.id] || 0 %>"><%= w.nama %></option>
+                    <% }) %>
+                </select>
+            </div>
+            <div class="fg">
+                <label>Nominal Saldo Baru (Rp)</label>
+                <input type="number" name="saldo_baru" id="adjSaldoInput" min="0" placeholder="0" class="inp" required>
+                <div class="chips">
+                    <button type="button" class="btn btn-outline" onclick="setAdjVal(0)">Rp 0</button>
+                    <button type="button" class="btn btn-outline" onclick="addAdjVal(50000)">+50rb</button>
+                    <button type="button" class="btn btn-outline" onclick="addAdjVal(100000)">+100rb</button>
+                    <button type="button" class="btn btn-outline" onclick="addAdjVal(500000)">+500rb</button>
+                </div>
+            </div>
+            <div class="m-foot">
+                <button type="button" class="btn btn-outline" onclick="closeModal('modalAdjustWallet')">Batal</button>
+                <button type="submit" class="btn btn-primary">Simpan Saldo</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Transfer Antar-Dompet -->
+<div class="modal-bg" id="modalTransfer">
+    <div class="modal-box">
+        <h3>Transfer Antar-Dompet</h3>
+        <form method="POST" action="/transaksi/transfer">
+            <div class="fg"><label>Tanggal</label><input type="date" name="tanggal" value="<%= hariIni %>" class="inp" required></div>
+            <div class="fg">
+                <label>Dari Dompet</label>
+                <select name="fromWallet" class="inp">
+                    <% wallets.forEach(w => { %><option value="<%= w.id %>"><%= w.nama %> (Rp <%= (walletBalances[w.id] || 0).toLocaleString('id-ID') %>)</option><% }) %>
+                </select>
+            </div>
+            <div class="fg">
+                <label>Ke Dompet Tujuan</label>
+                <select name="toWallet" class="inp">
+                    <% wallets.forEach((w, idx) => { %><option value="<%= w.id %>" <%= idx === 2 ? 'selected' : '' %>><%= w.nama %></option><% }) %>
+                </select>
+            </div>
+            <div class="fg"><label>Nominal Transfer (Rp)</label><input type="number" name="nominal" min="1000" placeholder="50000" class="inp" required></div>
+            <div class="fg"><label>Catatan (Opsional)</label><input type="text" name="catatan" placeholder="Misal: Top up GoPay" class="inp"></div>
+            <div class="m-foot">
+                <button type="button" class="btn btn-outline" onclick="closeModal('modalTransfer')">Batal</button>
+                <button type="submit" class="btn btn-primary">Transfer Sekarang</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Edit Transaksi -->
+<div class="modal-bg" id="modalEdit">
+    <div class="modal-box">
+        <h3>Edit Transaksi</h3>
+        <form method="POST" id="formEdit">
+            <div class="fg"><label>Tanggal</label><input type="date" name="tanggal" id="eTgl" class="inp" required></div>
+            <div class="fg"><label>Keterangan</label><input type="text" name="keterangan" id="eKet" class="inp" required></div>
+            <div class="fg">
+                <label>Dompet</label>
+                <select name="walletId" id="eWal" class="inp">
+                    <% wallets.forEach(w => { %><option value="<%= w.id %>"><%= w.nama %></option><% }) %>
+                </select>
+            </div>
+            <div class="fg">
+                <label>Kategori</label>
+                <select name="kategori" id="eKat" class="inp">
+                    <option value="Makan & Minum">Makan & Minum</option>
+                    <option value="Transportasi">Transportasi</option>
+                    <option value="Kuliah">Kuliah</option>
+                    <option value="Hiburan">Hiburan</option>
+                    <option value="Uang Saku">Uang Saku</option>
+                    <option value="Penyesuaian Saldo">Penyesuaian Saldo</option>
+                    <option value="Lainnya">Lainnya</option>
+                </select>
+            </div>
+            <div class="fg">
+                <label>Jenis</label>
+                <select name="jenis" id="eJen" class="inp">
+                    <option value="Pengeluaran">Pengeluaran</option>
+                    <option value="Pemasukan">Pemasukan</option>
+                </select>
+            </div>
+            <div class="fg"><label>Nominal (Rp)</label><input type="number" name="nominal" id="eNom" min="1" class="inp" required></div>
+            <div class="m-foot">
+                <button type="button" class="btn btn-outline" onclick="closeModal('modalEdit')">Batal</button>
+                <button type="submit" class="btn btn-primary">Simpan</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Atur Budget -->
+<div class="modal-bg" id="modalBudget">
+    <div class="modal-box">
+        <h3>Atur Batas Pengeluaran Bulanan</h3>
+        <form method="POST" action="/budget/update">
+            <div class="fg">
+                <label>Maksimal Pengeluaran (Rp)</label>
+                <input type="number" name="budgetLimit" value="<%= budgetLimit %>" min="10000" class="inp" required>
+            </div>
+            <div class="m-foot">
+                <button type="button" class="btn btn-outline" onclick="closeModal('modalBudget')">Batal</button>
+                <button type="submit" class="btn btn-primary">Simpan Limit</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Buat Target Nabung (Dengan Pilihan Sumber Dompet jika ada Setoran Awal) -->
+<div class="modal-bg" id="modalNewGoal">
+    <div class="modal-box">
+        <h3>Buat Target Nabung Baru</h3>
+        <form method="POST" action="/tabungan/tambah">
+            <div class="fg"><label>Nama Barang</label><input type="text" name="nama_barang" placeholder="Contoh: Sepatu" class="inp" required></div>
+            <div class="fg"><label>Target Harga (Rp)</label><input type="number" name="target" min="1000" placeholder="200000" class="inp" required></div>
+            <div class="fg"><label>Setoran Awal (Opsional)</label><input type="number" name="awal" min="0" value="0" class="inp"></div>
+            <div class="fg">
+                <label>Sumber Dompet (Jika ada setoran awal)</label>
+                <select name="walletId" class="inp">
+                    <% wallets.forEach(w => { %><option value="<%= w.id %>"><%= w.nama %> (Saldo: Rp <%= (walletBalances[w.id] || 0).toLocaleString('id-ID') %>)</option><% }) %>
+                </select>
+            </div>
+            <div class="fg"><label>Target Tanggal Beli (Opsional - untuk hitung harian)</label><input type="date" name="target_tanggal" class="inp"></div>
+            <div class="m-foot">
+                <button type="button" class="btn btn-outline" onclick="closeModal('modalNewGoal')">Batal</button>
+                <button type="submit" class="btn btn-primary">Buat Target</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Setor Tabungan (+ Pilih Sumber Dompet) -->
+<div class="modal-bg" id="modalSetor">
+    <div class="modal-box">
+        <h3 id="setorTitle">Setor Tabungan</h3>
+        <form method="POST" id="formSetor">
+            <div class="fg">
+                <label>Diambil dari Dompet</label>
+                <select name="walletId" class="inp">
+                    <% wallets.forEach(w => { %><option value="<%= w.id %>"><%= w.nama %> (Saldo: Rp <%= (walletBalances[w.id] || 0).toLocaleString('id-ID') %>)</option><% }) %>
+                </select>
+            </div>
+            <div class="fg">
+                <label id="setorSub">Nominal Setoran (Rp)</label>
+                <input type="number" name="nominal_setor" id="inpSetor" min="1" class="inp" required>
+                <div class="chips">
+                    <button type="button" class="btn btn-outline" onclick="addSetor(10000)">+10rb</button>
+                    <button type="button" class="btn btn-outline" onclick="addSetor(20000)">+20rb</button>
+                    <button type="button" class="btn btn-outline" onclick="addSetor(50000)">+50rb</button>
+                </div>
+            </div>
+            <div class="m-foot">
+                <button type="button" class="btn btn-outline" onclick="closeModal('modalSetor')">Batal</button>
+                <button type="submit" class="btn btn-green">Masukkan Tabungan</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Tarik / Ambil Kembali Uang Tabungan (+ Pilih Dompet Tujuan) -->
+<div class="modal-bg" id="modalTarik">
+    <div class="modal-box">
+        <h3 id="tarikTitle">Ambil Uang Tabungan</h3>
+        <form method="POST" id="formTarik">
+            <div class="fg">
+                <label>Masukkan Dana ke Dompet</label>
+                <select name="walletId" class="inp">
+                    <% wallets.forEach(w => { %><option value="<%= w.id %>"><%= w.nama %></option><% }) %>
+                </select>
+            </div>
+            <div class="fg">
+                <label id="tarikSub">Nominal yang Diambil (Rp)</label>
+                <input type="number" name="nominal_tarik" id="inpTarik" min="1" class="inp" required>
+                <div class="chips">
+                    <button type="button" class="btn btn-outline" id="btnTarikAll">Ambil Semua</button>
+                </div>
+            </div>
+            <div class="m-foot">
+                <button type="button" class="btn btn-outline" onclick="closeModal('modalTarik')">Batal</button>
+                <button type="submit" class="btn btn-amber">Ambil Dana</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Beli / Selesaikan Target Nabung -->
+<div class="modal-bg" id="modalCairkan">
+    <div class="modal-box">
+        <h3 id="cairTitle">Selesaikan & Beli Barang</h3>
+        <form method="POST" id="formCair">
+            <p style="font-size:12px;color:var(--muted);margin-top:0;" id="cairDesc"></p>
+            <div class="fg">
+                <label>Metode / Dompet Transaksi</label>
+                <select name="walletId" class="inp">
+                    <% wallets.forEach(w => { %><option value="<%= w.id %>"><%= w.nama %></option><% }) %>
+                </select>
+            </div>
+            <div class="m-foot">
+                <button type="button" class="btn btn-outline" onclick="closeModal('modalCairkan')">Batal</button>
+                <button type="submit" class="btn btn-indigo">Konfirmasi Sudah Dibeli</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Tambah Tagihan Rutin -->
+<div class="modal-bg" id="modalNewBill">
+    <div class="modal-box">
+        <h3>Tambah Tagihan Rutin</h3>
+        <form method="POST" action="/tagihan/tambah">
+            <div class="fg"><label>Nama Tagihan</label><input type="text" name="nama" placeholder="Contoh: Paket Internet / Kos" class="inp" required></div>
+            <div class="fg"><label>Total Nominal Tagihan (Rp)</label><input type="number" name="nominal" min="1000" placeholder="100000" class="inp" required></div>
+            <div class="fg"><label>Tanggal Jatuh Tempo</label><input type="date" name="jatuh_tempo" value="<%= hariIni %>" class="inp" required></div>
+            <div class="m-foot">
+                <button type="button" class="btn btn-outline" onclick="closeModal('modalNewBill')">Batal</button>
+                <button type="submit" class="btn btn-primary">Simpan Tagihan</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Bayar Tagihan (Bertahap / Lunas + Pilih Dompet) -->
+<div class="modal-bg" id="modalPayBill">
+    <div class="modal-box">
+        <h3 id="payBillTitle">Bayar Tagihan</h3>
+        <form method="POST" id="formPayBill">
+            <div class="fg">
+                <label>Diambil dari Dompet</label>
+                <select name="walletId" class="inp">
+                    <% wallets.forEach(w => { %><option value="<%= w.id %>"><%= w.nama %> (Saldo: Rp <%= (walletBalances[w.id] || 0).toLocaleString('id-ID') %>)</option><% }) %>
+                </select>
+            </div>
+            <div class="fg">
+                <label id="payBillSub">Nominal Pembayaran (Bisa sebagian atau langsung lunas)</label>
+                <input type="number" name="nominal_bayar" id="inpPayBill" min="1" class="inp" required>
+                <div class="chips">
+                    <button type="button" class="btn btn-outline" id="btnBillHalf">Bayar 50%</button>
+                    <button type="button" class="btn btn-outline" id="btnBillFull">Bayar Lunas</button>
+                </div>
+            </div>
+            <div class="m-foot">
+                <button type="button" class="btn btn-outline" onclick="closeModal('modalPayBill')">Batal</button>
+                <button type="submit" class="btn btn-primary">Bayar Sekarang</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Tambah Utang / Piutang Teman (+ Pilih Dompet) -->
+<div class="modal-bg" id="modalNewDebt">
+    <div class="modal-box">
+        <h3>Catat Utang / Piutang Teman</h3>
+        <form method="POST" action="/kasbon/tambah">
+            <div class="fg">
+                <label>Jenis Catatan</label>
+                <select name="tipe" class="inp">
+                    <option value="Piutang">Piutang (Teman pinjam uang saya)</option>
+                    <option value="Utang">Utang (Saya pinjam uang teman)</option>
+                </select>
+            </div>
+            <div class="fg"><label>Nama Teman</label><input type="text" name="nama_teman" placeholder="Nama teman kampus" class="inp" required></div>
+            <div class="fg"><label>Keterangan</label><input type="text" name="keterangan" placeholder="Misal: Talangin makan siang" class="inp" required></div>
+            <div class="fg"><label>Nominal (Rp)</label><input type="number" name="nominal" min="1000" placeholder="25000" class="inp" required></div>
+            <div class="fg">
+                <label>Dompet Terkait (Potong saat Piutang / Tambah saat Utang)</label>
+                <select name="walletId" class="inp">
+                    <% wallets.forEach(w => { %><option value="<%= w.id %>"><%= w.nama %> (Saldo: Rp <%= (walletBalances[w.id] || 0).toLocaleString('id-ID') %>)</option><% }) %>
+                    <option value="0">Jangan ubah saldo dompet (Catatan lama)</option>
+                </select>
+            </div>
+            <div class="m-foot">
+                <button type="button" class="btn btn-outline" onclick="closeModal('modalNewDebt')">Batal</button>
+                <button type="submit" class="btn btn-primary">Simpan Catatan</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Tambah Nominal Utang / Piutang yang Sudah Ada -->
+<div class="modal-bg" id="modalTopupDebt">
+    <div class="modal-box">
+        <h3 id="topupDebtTitle">Tambah Nominal Kasbon</h3>
+        <form method="POST" id="formTopupDebt">
+            <div class="fg">
+                <label>Nominal Tambahan (Rp)</label>
+                <input type="number" name="nominal_tambah" min="1000" placeholder="15000" class="inp" required>
+            </div>
+            <div class="fg">
+                <label id="topupDebtWalletLbl">Dompet Terkait</label>
+                <select name="walletId" class="inp">
+                    <% wallets.forEach(w => { %><option value="<%= w.id %>"><%= w.nama %> (Saldo: Rp <%= (walletBalances[w.id] || 0).toLocaleString('id-ID') %>)</option><% }) %>
+                    <option value="0">Jangan ubah saldo dompet</option>
+                </select>
+            </div>
+            <div class="m-foot">
+                <button type="button" class="btn btn-outline" onclick="closeModal('modalTopupDebt')">Batal</button>
+                <button type="submit" class="btn btn-primary">Tambahkan</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Bayar / Terima Cicilan Utang-Piutang -->
+<div class="modal-bg" id="modalPayDebt">
+    <div class="modal-box">
+        <h3 id="payDebtTitle">Cicil / Lunasi Kasbon</h3>
+        <form method="POST" id="formPayDebt">
+            <div class="fg">
+                <label id="payDebtWalletLbl">Pilih Dompet</label>
+                <select name="walletId" class="inp">
+                    <% wallets.forEach(w => { %><option value="<%= w.id %>"><%= w.nama %> (Saldo: Rp <%= (walletBalances[w.id] || 0).toLocaleString('id-ID') %>)</option><% }) %>
+                </select>
+            </div>
+            <div class="fg">
+                <label id="payDebtSub">Nominal (Bisa bertahap atau langsung lunas)</label>
+                <input type="number" name="nominal_bayar" id="inpPayDebt" min="1" class="inp" required>
+                <div class="chips">
+                    <button type="button" class="btn btn-outline" id="btnDebtHalf">50%</button>
+                    <button type="button" class="btn btn-outline" id="btnDebtFull">Penuh / Lunas</button>
+                </div>
+            </div>
+            <div class="m-foot">
+                <button type="button" class="btn btn-outline" onclick="closeModal('modalPayDebt')">Batal</button>
+                <button type="submit" class="btn btn-green">Konfirmasi</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<% if (toast) { %>
+<div class="toast"><%= toast %></div>
+<% } %>
+
+<script>
+    // 1. Dark / Light Mode
+    if (localStorage.getItem('dm_theme') === 'dark') {
+        document.body.classList.add('dark');
+        document.getElementById('themeBtn').textContent = 'Terang';
+    }
+    function toggleTheme() {
+        const dark = document.body.classList.toggle('dark');
+        localStorage.setItem('dm_theme', dark ? 'dark' : 'light');
+        document.getElementById('themeBtn').textContent = dark ? 'Terang' : 'Gelap';
+    }
+
+    // 2. Navigasi 4-Tab Instan
+    function openTab(tabName, btn) {
+        document.querySelectorAll('.tab-trigger').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('pane-' + tabName).classList.add('active');
+    }
+
+    // 3. Modal Controllers
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    function openAdjustWallet(walletId, currentBal) {
+        const sel = document.getElementById('adjWalletSelect');
+        sel.value = walletId;
+        document.getElementById('adjSaldoInput').value = currentBal;
+        openModal('modalAdjustWallet');
+    }
+    function syncWalletBal() {
+        const sel = document.getElementById('adjWalletSelect');
+        document.getElementById('adjSaldoInput').value = sel.options[sel.selectedIndex].dataset.bal || 0;
+    }
+    function setAdjVal(val) { document.getElementById('adjSaldoInput').value = val; }
+    function addAdjVal(val) {
+        const inp = document.getElementById('adjSaldoInput');
+        inp.value = Math.max(0, (parseInt(inp.value, 10) || 0) + val);
+    }
+
+    function openEditModal(t) {
+        document.getElementById('formEdit').action = '/transaksi/update/' + t.id;
+        document.getElementById('eTgl').value = t.tanggal;
+        document.getElementById('eKet').value = t.keterangan;
+        document.getElementById('eWal').value = t.walletId;
+        document.getElementById('eKat').value = t.kategori;
+        document.getElementById('eJen').value = t.jenis;
+        document.getElementById('eNom').value = t.nominal;
+        openModal('modalEdit');
+    }
+
+    // Target Nabung: Setor & Tarik
+    function openSetorModal(id, nama, sisa) {
+        document.getElementById('setorTitle').textContent = 'Setor Tabungan: ' + nama;
+        document.getElementById('setorSub').textContent = 'Sisa kekurangan: Rp ' + sisa.toLocaleString('id-ID');
+        document.getElementById('inpSetor').value = Math.min(20000, sisa);
+        document.getElementById('formSetor').action = '/tabungan/setor/' + id;
+        openModal('modalSetor');
+    }
+    function addSetor(n) {
+        const inp = document.getElementById('inpSetor');
+        inp.value = (parseInt(inp.value, 10) || 0) + n;
+    }
+
+    function openTarikModal(id, nama, terkumpul) {
+        document.getElementById('tarikTitle').textContent = 'Ambil Tabungan: ' + nama;
+        document.getElementById('tarikSub').textContent = 'Saldo tabungan tersedia: Rp ' + terkumpul.toLocaleString('id-ID');
+        const inp = document.getElementById('inpTarik');
+        inp.max = terkumpul;
+        inp.value = Math.min(20000, terkumpul);
+        document.getElementById('btnTarikAll').onclick = () => { inp.value = terkumpul; };
+        document.getElementById('formTarik').action = '/tabungan/tarik/' + id;
+        openModal('modalTarik');
+    }
+
+    function openCairkanModal(id, nama, total) {
+        document.getElementById('cairTitle').textContent = 'Beli Barang: ' + nama;
+        document.getElementById('cairDesc').textContent = `Target tabungan sebesar Rp ${total.toLocaleString('id-ID')} sudah terkumpul dan akan dicatat sebagai barang terbeli.`;
+        document.getElementById('formCair').action = '/tabungan/cairkan/' + id;
+        openModal('modalCairkan');
+    }
+
+    // Tagihan Rutin: Bayar Bertahap
+    function openBayarBill(id, nama, sisa) {
+        document.getElementById('payBillTitle').textContent = `Bayar Tagihan: ${nama}`;
+        document.getElementById('payBillSub').textContent = `Sisa tagihan: Rp ${sisa.toLocaleString('id-ID')} (Bisa cicil sebagian)`;
+        const inp = document.getElementById('inpPayBill');
+        inp.max = sisa;
+        inp.value = sisa;
+        document.getElementById('btnBillHalf').onclick = () => { inp.value = Math.max(1, Math.floor(sisa / 2)); };
+        document.getElementById('btnBillFull').onclick = () => { inp.value = sisa; };
+        document.getElementById('formPayBill').action = '/tagihan/bayar/' + id;
+        openModal('modalPayBill');
+    }
+
+    // Kasbon: Tambah Nominal & Cicil Pelunasan
+    function openTopupDebt(id, teman, tipe) {
+        document.getElementById('topupDebtTitle').textContent = `Tambah ${tipe} — ${teman}`;
+        document.getElementById('topupDebtWalletLbl').textContent = tipe === 'Piutang' ? 'Ambil tambahan dana dari Dompet:' : 'Masukkan tambahan pinjaman ke Dompet:';
+        document.getElementById('formTopupDebt').action = '/kasbon/topup/' + id;
+        openModal('modalTopupDebt');
+    }
+
+    function openBayarDebt(id, teman, tipe, sisa) {
+        document.getElementById('payDebtTitle').textContent = `${tipe === 'Piutang' ? 'Terima Cicilan' : 'Bayar Cicilan'} — ${teman}`;
+        document.getElementById('payDebtWalletLbl').textContent = tipe === 'Piutang' ? 'Masukkan dana ke Dompet:' : 'Ambil dana dari Dompet:';
+        document.getElementById('payDebtSub').textContent = `Sisa ${tipe.toLowerCase()}: Rp ${sisa.toLocaleString('id-ID')}`;
+        const inp = document.getElementById('inpPayDebt');
+        inp.max = sisa;
+        inp.value = sisa;
+        document.getElementById('btnDebtHalf').onclick = () => { inp.value = Math.max(1, Math.floor(sisa / 2)); };
+        document.getElementById('btnDebtFull').onclick = () => { inp.value = sisa; };
+        document.getElementById('formPayDebt').action = '/kasbon/bayar/' + id;
+        openModal('modalPayDebt');
+    }
+
+    // 4. Live Search & Filter
+    function filterTx() {
+        const q = document.getElementById('liveSearch').value.toLowerCase();
+        const j = document.getElementById('liveType').value;
+        document.querySelectorAll('#txTable tbody tr[data-search]').forEach(row => {
+            const okQ = row.dataset.search.includes(q);
+            const okJ = !j || row.dataset.jenis === j;
+            row.style.display = (okQ && okJ) ? '' : 'none';
+        });
+    }
+
+    // 5. Interactive SVG Donut Chart
+    const katMap = <%- JSON.stringify(kategoriMap) %>;
+    const palette = ['#0f766e', '#4f46e5', '#d97706', '#dc2626', '#0284c7', '#7c3aed'];
+    const entries = Object.entries(katMap);
+    const totalOut = entries.reduce((s, e) => s + e[1], 0);
+    const svg = document.getElementById('donutSvg');
+    const legend = document.getElementById('donutLegend');
+    const hoverInfo = document.getElementById('donutHoverInfo');
+
+    if (totalOut === 0) {
+        svg.innerHTML = '<circle cx="18" cy="18" r="15.9" fill="none" stroke="var(--border)" stroke-width="4.2"></circle>';
+        legend.innerHTML = '<span style="color:var(--muted)">Belum ada pengeluaran pada bulan ini</span>';
+    } else {
+        let offset = 25;
+        entries.forEach(([nama, val], i) => {
+            const pct = (val / totalOut) * 100;
+            const col = palette[i % palette.length];
+            const infoText = `${nama}: Rp ${val.toLocaleString('id-ID')} (${Math.round(pct)}%)`;
+
+            const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            circle.setAttribute('cx', '18');
+            circle.setAttribute('cy', '18');
+            circle.setAttribute('r', '15.915');
+            circle.setAttribute('fill', 'none');
+            circle.setAttribute('stroke', col);
+            circle.setAttribute('stroke-width', '4.4');
+            circle.setAttribute('stroke-dasharray', `${pct} ${100 - pct}`);
+            circle.setAttribute('stroke-dashoffset', offset);
+            circle.style.cursor = 'pointer';
+            circle.onmouseenter = () => { hoverInfo.textContent = infoText; hoverInfo.style.color = col; };
+            svg.appendChild(circle);
+
+            const row = document.createElement('div');
+            row.className = 'leg-row';
+            row.innerHTML = `<span><i class="dot" style="background:${col}"></i>${nama}</span><strong>${Math.round(pct)}%</strong>`;
+            row.onmouseenter = () => { hoverInfo.textContent = infoText; hoverInfo.style.color = col; };
+            legend.appendChild(row);
+
+            offset -= pct;
+        });
+    }
+
+    // 6. Export CSV
+    function exportCSV() {
+        let csv = 'Tanggal,Keterangan,Dompet,Jenis,Nominal\n';
+        document.querySelectorAll('#txTable tbody tr[data-search]').forEach(r => {
+            const cols = Array.from(r.children).slice(0, 5).map(td => `"${td.innerText.replace(/\n/g, ' ').trim()}"`);
+            csv += cols.join(',') + '\n';
+        });
+        const blob = new Blob([csv], { type: 'text/csv' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'laporan-dompet-<%= selectedMonth %>.csv';
+        a.click();
+    }
+</script>
+</body>
+</html>
