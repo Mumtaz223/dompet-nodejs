@@ -4,8 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dompet Mahasiswa Pro</title>
+    <script>
+        // Terapkan tema sebelum halaman dirender agar tidak ada kedipan putih
+        if (localStorage.getItem('dm_theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+        }
+    </script>
     <style>
         :root {
+            color-scheme: light;
             --bg: #f1f5f9;
             --card: #ffffff;
             --card-sub: #f8fafc;
@@ -22,8 +29,10 @@
             --red-soft: #fee2e2;
             --amber: #d97706;
             --amber-soft: #fef3c7;
+            --amber-border: #fcd34d;
         }
-        body.dark {
+        html.dark, body.dark {
+            color-scheme: dark;
             --bg: #090d16;
             --card: #111827;
             --card-sub: #1e293b;
@@ -36,25 +45,39 @@
             --indigo-soft: #1e1b4b;
             --green-soft: #052e16;
             --red-soft: #450a0a;
+            --amber: #fbbf24;
             --amber-soft: #451a03;
+            --amber-border: rgba(251, 191, 36, 0.35);
         }
 
         *, *::before, *::after {
             box-sizing: border-box;
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         }
-        html, body {
+        html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100%;
+            background-color: var(--bg);
+            color: var(--text);
+        }
+        body {
             margin: 0;
             padding: 0;
             width: 100%;
             max-width: 100%;
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
             overflow-x: hidden;
-            background: var(--bg);
+            background-color: var(--bg);
             color: var(--text);
-            transition: background 0.2s, color 0.2s;
+            transition: background-color 0.2s, color 0.2s;
         }
 
-        /* TOP NAVBAR - ANTI TERPOTONG DI HP & LAPTOP */
+        /* TOP NAVBAR */
         .navbar {
             background: var(--card);
             border-bottom: 1px solid var(--border);
@@ -141,20 +164,21 @@
             white-space: nowrap;
         }
         .nav-btn:hover { border-color: var(--primary); }
-        .nav-btn.danger { color: var(--red); border-color: rgba(220, 38, 38, 0.25); }
+        .nav-btn.danger { color: var(--red); border-color: rgba(220, 38, 38, 0.3); }
 
         /* MAIN CONTAINER */
         .wrap {
+            flex: 1;
             width: 100%;
             max-width: 1240px;
             margin: 0 auto;
-            padding: 12px 16px 28px;
+            padding: 12px 16px 32px;
         }
 
         /* GUEST WARNING BAR */
         .guest-banner {
             background: var(--amber-soft);
-            border: 1px solid #fcd34d;
+            border: 1px solid var(--amber-border);
             color: var(--amber);
             padding: 9px 12px;
             border-radius: 10px;
@@ -168,7 +192,7 @@
             gap: 8px;
         }
         .guest-upgrade-btn {
-            background: var(--amber);
+            background: #d97706;
             color: #fff;
             padding: 5px 10px;
             border-radius: 7px;
@@ -257,7 +281,7 @@
             word-break: break-word;
         }
 
-        /* RESPONSIVE GRID DENGAN URUTAN PRIORITAS (SUMBER DANA -> RIWAYAT TRANSAKSI) */
+        /* RESPONSIVE GRID DENGAN URUTAN PRIORITAS */
         .grid-main {
             display: grid;
             grid-template-columns: 365px minmax(0, 1fr);
@@ -299,7 +323,7 @@
             border-bottom: 1px solid var(--border);
             gap: 8px;
         }
-        .card-title { margin: 0; font-size: 13.5px; font-weight: 800; }
+        .card-title { margin: 0; font-size: 13.5px; font-weight: 800; color: var(--text); }
 
         /* WALLET CHIPS */
         .wallet-grid {
@@ -317,6 +341,7 @@
             transition: 0.15s;
             text-align: left;
             min-width: 0;
+            color: var(--text);
         }
         .w-box:hover { border-color: var(--primary); transform: translateY(-1px); }
         .w-name {
@@ -338,6 +363,7 @@
             margin-top: 4px;
             display: block;
             word-break: break-word;
+            color: var(--text);
         }
         .w-hint { font-size: 10.5px; color: var(--muted); margin-top: 7px; display: block; }
 
@@ -373,6 +399,12 @@
             outline: none;
         }
         .inp:focus { border-color: var(--primary); }
+        .inp:disabled { opacity: 0.7; cursor: not-allowed; }
+        select option {
+            background: var(--card);
+            color: var(--text);
+        }
+
         .btn {
             border: none;
             border-radius: 8px;
@@ -389,7 +421,7 @@
         .btn-primary { background: var(--primary); color: #fff; }
         .btn-indigo { background: var(--indigo); color: #fff; }
         .btn-green { background: var(--green); color: #fff; }
-        .btn-amber { background: var(--amber); color: #fff; }
+        .btn-amber { background: #d97706; color: #fff; }
         .btn-soft { background: var(--primary-soft); color: var(--primary); padding: 5px 9px; font-size: 11px; }
         .btn-outline { background: var(--card-sub); border: 1px solid var(--border); color: var(--text); padding: 4px 8px; font-size: 11px; }
         .btn-del { color: var(--red); }
@@ -413,9 +445,10 @@
             overflow-x: auto;
             border: 1px solid var(--border);
             border-radius: 10px;
+            background: var(--card);
         }
         table { width: 100%; border-collapse: collapse; }
-        th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--border); font-size: 12px; }
+        th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--border); font-size: 12px; color: var(--text); }
         th { background: var(--card-sub); position: sticky; top: 0; color: var(--muted); font-weight: 700; z-index: 4; }
         .badge { padding: 3px 8px; border-radius: 999px; font-size: 10px; font-weight: 700; display: inline-block; }
         .b-in { background: var(--green-soft); color: var(--green); }
@@ -448,6 +481,7 @@
             font-weight: 700;
             line-height: 1.3;
             word-break: break-word;
+            color: var(--text);
         }
         .tx-m-sub {
             font-size: 11px;
@@ -482,6 +516,7 @@
             border: 1px solid var(--border);
             border-radius: 12px;
             padding: 12px 14px;
+            color: var(--text);
         }
         .est-badge {
             margin-top: 7px; font-size: 11px; padding: 5px 8px; border-radius: 7px;
@@ -492,23 +527,23 @@
         .item-list { display: flex; flex-direction: column; gap: 9px; max-height: 410px; overflow-y: auto; }
         .list-card {
             background: var(--card-sub); border: 1px solid var(--border);
-            border-radius: 11px; padding: 11px 13px;
+            border-radius: 11px; padding: 11px 13px; color: var(--text);
         }
         .list-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
         .list-actions { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 8px; }
 
         /* MODAL */
         .modal-bg {
-            display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+            display: none; position: fixed; inset: 0; background: rgba(9, 13, 22, 0.72);
             backdrop-filter: blur(3px); z-index: 50; align-items: center; justify-content: center; padding: 14px;
         }
         .modal-bg.open { display: flex; }
         .modal-box {
             background: var(--card); border: 1px solid var(--border); border-radius: 16px;
             width: 100%; max-width: 400px; max-height: 90vh; overflow-y: auto;
-            padding: 18px; box-shadow: 0 25px 45px rgba(0,0,0,0.2);
+            padding: 18px; box-shadow: 0 25px 45px rgba(0,0,0,0.35); color: var(--text);
         }
-        .modal-box h3 { margin: 0 0 14px; font-size: 15px; }
+        .modal-box h3 { margin: 0 0 14px; font-size: 15px; color: var(--text); }
         .fg { margin-bottom: 11px; }
         .fg label { display: block; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
         .m-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
@@ -517,9 +552,10 @@
         /* TOAST */
         .toast {
             position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
-            background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 10px;
+            background: #0f172a; color: #fff; border: 1px solid var(--border);
+            padding: 10px 16px; border-radius: 10px;
             font-size: 12px; font-weight: 700; max-width: 92vw; text-align: center;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.25); z-index: 60; animation: fadeToast 3.5s forwards;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.35); z-index: 60; animation: fadeToast 3.5s forwards;
         }
         @keyframes fadeToast { 0%, 82% { opacity: 1; } 100% { opacity: 0; pointer-events: none; } }
 
@@ -527,11 +563,10 @@
         /* RESPONSIVE KHUSUS LAYAR HP & TABLET                  */
         /* ==================================================== */
         @media (max-width: 960px) {
-            .wrap { padding: 10px 12px 24px; }
+            .wrap { padding: 10px 12px 28px; }
             .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
             .kpi-num { font-size: 14.5px; }
 
-            /* Urutan Mobile: Multi-Dompet -> Langsung Catat & Riwayat Transaksi -> Budget -> Donut */
             .grid-main {
                 grid-template-columns: minmax(0, 1fr);
                 grid-template-areas:
@@ -558,7 +593,6 @@
             .tx-filter-bar { width: 100%; }
             .tx-filter-bar input { flex: 1; }
 
-            /* Di HP gunakan kartu transaksi yang rapi tanpa tabel melebar */
             .scroll-box { display: none; }
             .tx-mobile-list { display: flex; }
         }
@@ -568,12 +602,17 @@
             .navbar, .guest-banner, .nav-tabs, .no-print, .tx-mobile-list { display: none !important; }
             .tab-pane { display: block !important; }
             .scroll-box { display: block !important; max-height: none; overflow: visible; }
-            body { background: #fff; color: #000; }
-            .card { border: 1px solid #ccc; box-shadow: none; margin-bottom: 12px; }
+            html, body { background: #fff !important; color: #000 !important; }
+            .card { border: 1px solid #ccc; box-shadow: none; margin-bottom: 12px; background: #fff !important; color: #000 !important; }
         }
     </style>
 </head>
 <body>
+<script>
+    if (localStorage.getItem('dm_theme') === 'dark') {
+        document.body.classList.add('dark');
+    }
+</script>
 
 <!-- NAVBAR -->
 <nav class="navbar">
@@ -670,7 +709,7 @@
                 <span class="w-hint no-print">Klik salah satu kotak dompet untuk mengisi atau mengubah saldonya.</span>
             </div>
 
-            <!-- 2. CATAT & RIWAYAT TRANSAKSI (TEPAT DI BAWAH SUMBER DANA PADA HP & DI SAMPING PADA LAPTOP) -->
+            <!-- 2. CATAT & RIWAYAT TRANSAKSI -->
             <div class="card area-tx">
                 <div class="card-head">
                     <h3 class="card-title">Catat & Riwayat Transaksi (<%= selectedMonth %>)</h3>
@@ -754,7 +793,7 @@
                     </table>
                 </div>
 
-                <!-- Tampilan Kartu Rapi Khusus Layar HP (Anti Melebar) -->
+                <!-- Tampilan Kartu Rapi Khusus Layar HP -->
                 <div class="tx-mobile-list" id="txMobileList">
                     <% if (transactions.length === 0) { %>
                         <div style="text-align:center;color:var(--muted);font-size:12px;padding:18px;border:1px dashed var(--border);border-radius:10px;">
@@ -1408,15 +1447,19 @@
 <% } %>
 
 <script>
-    // 1. Dark / Light Mode
-    if (localStorage.getItem('dm_theme') === 'dark') {
-        document.body.classList.add('dark');
-        document.getElementById('themeBtn').textContent = 'Terang';
+    // 1. Dark / Light Mode (Sinkron ke <html> dan <body> secara penuh)
+    function applyTheme(isDark) {
+        document.documentElement.classList.toggle('dark', isDark);
+        document.body.classList.toggle('dark', isDark);
+        const btn = document.getElementById('themeBtn');
+        if (btn) btn.textContent = isDark ? 'Terang' : 'Gelap';
     }
+    applyTheme(localStorage.getItem('dm_theme') === 'dark');
+
     function toggleTheme() {
-        const dark = document.body.classList.toggle('dark');
-        localStorage.setItem('dm_theme', dark ? 'dark' : 'light');
-        document.getElementById('themeBtn').textContent = dark ? 'Terang' : 'Gelap';
+        const nextDark = !document.documentElement.classList.contains('dark');
+        localStorage.setItem('dm_theme', nextDark ? 'dark' : 'light');
+        applyTheme(nextDark);
     }
 
     // 2. Navigasi 4-Tab Instan
@@ -1458,6 +1501,7 @@
         openModal('modalEdit');
     }
 
+    // Target Nabung: Setor & Tarik
     function openSetorModal(id, nama, sisa) {
         document.getElementById('setorTitle').textContent = 'Setor Tabungan: ' + nama;
         document.getElementById('setorSub').textContent = 'Sisa kekurangan: Rp ' + sisa.toLocaleString('id-ID');
@@ -1488,6 +1532,7 @@
         openModal('modalCairkan');
     }
 
+    // Tagihan Rutin: Bayar Bertahap
     function openBayarBill(id, nama, sisa) {
         document.getElementById('payBillTitle').textContent = `Bayar Tagihan: ${nama}`;
         document.getElementById('payBillSub').textContent = `Sisa tagihan: Rp ${sisa.toLocaleString('id-ID')} (Bisa cicil sebagian)`;
@@ -1500,6 +1545,7 @@
         openModal('modalPayBill');
     }
 
+    // Kasbon: Tambah Nominal & Cicil Pelunasan
     function openTopupDebt(id, teman, tipe) {
         document.getElementById('topupDebtTitle').textContent = `Tambah ${tipe} — ${teman}`;
         document.getElementById('topupDebtWalletLbl').textContent = tipe === 'Piutang' ? 'Ambil tambahan dana dari Dompet:' : 'Masukkan tambahan pinjaman ke Dompet:';
@@ -1520,7 +1566,7 @@
         openModal('modalPayDebt');
     }
 
-    // 4. Live Search & Filter (Sinkron untuk Tabel Laptop & Kartu HP)
+    // 4. Live Search & Filter
     function filterTx() {
         const q = document.getElementById('liveSearch').value.toLowerCase();
         const j = document.getElementById('liveType').value;
