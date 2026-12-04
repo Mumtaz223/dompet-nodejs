@@ -39,146 +39,352 @@
             --amber-soft: #451a03;
         }
 
-        * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
-        body { margin: 0; background: var(--bg); color: var(--text); transition: 0.2s; }
+        *, *::before, *::after {
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+            background: var(--bg);
+            color: var(--text);
+            transition: background 0.2s, color 0.2s;
+        }
 
-        /* TOP NAVBAR */
+        /* TOP NAVBAR - ANTI TERPOTONG DI HP & LAPTOP */
         .navbar {
-            background: var(--card); border-bottom: 1px solid var(--border);
-            padding: 10px 18px; display: flex; align-items: center; justify-content: space-between;
-            position: sticky; top: 0; z-index: 30; gap: 10px;
+            background: var(--card);
+            border-bottom: 1px solid var(--border);
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            gap: 8px;
+            width: 100%;
         }
-        .nav-brand { display: flex; align-items: center; gap: 10px; }
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+        }
         .logo-box {
-            width: 34px; height: 34px; border-radius: 10px;
+            width: 32px;
+            height: 32px;
+            border-radius: 9px;
             background: linear-gradient(135deg, #0f766e, #4f46e5);
-            color: #fff; font-weight: 800; font-size: 13px;
-            display: flex; align-items: center; justify-content: center;
+            color: #fff;
+            font-weight: 800;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
         }
-        .brand-name { font-weight: 800; font-size: 15px; letter-spacing: -0.2px; }
+        .brand-name {
+            font-weight: 800;
+            font-size: 15px;
+            letter-spacing: -0.2px;
+            white-space: nowrap;
+        }
         .role-tag {
-            font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
-            background: var(--primary-soft); color: var(--primary);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 9px;
+            border-radius: 999px;
+            background: var(--primary-soft);
+            color: var(--primary);
+            white-space: nowrap;
+            max-width: 130px;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
-        .role-tag.guest { background: var(--amber-soft); color: var(--amber); }
+        .role-tag.guest {
+            background: var(--amber-soft);
+            color: var(--amber);
+        }
 
-        .nav-actions { display: flex; align-items: center; gap: 7px; }
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: nowrap;
+        }
         .month-select {
-            padding: 6px 9px; border-radius: 8px; border: 1px solid var(--border);
-            background: var(--card-sub); color: var(--text); font-size: 12px; font-weight: 600;
+            padding: 6px 8px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--card-sub);
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 600;
+            max-width: 135px;
         }
         .nav-btn {
-            border: 1px solid var(--border); background: var(--card-sub); color: var(--text);
-            padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 600;
-            cursor: pointer; text-decoration: none; transition: 0.15s;
+            border: 1px solid var(--border);
+            background: var(--card-sub);
+            color: var(--text);
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            transition: 0.15s;
+            white-space: nowrap;
         }
         .nav-btn:hover { border-color: var(--primary); }
-        .nav-btn.danger { color: var(--red); }
+        .nav-btn.danger { color: var(--red); border-color: rgba(220, 38, 38, 0.25); }
 
         /* MAIN CONTAINER */
-        .wrap { max-width: 1240px; margin: 0 auto; padding: 12px 16px; }
+        .wrap {
+            width: 100%;
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 12px 16px 28px;
+        }
 
         /* GUEST WARNING BAR */
         .guest-banner {
-            background: var(--amber-soft); border: 1px solid #fcd34d; color: var(--amber);
-            padding: 7px 14px; border-radius: 10px; font-size: 12px; margin-bottom: 10px;
-            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+            background: var(--amber-soft);
+            border: 1px solid #fcd34d;
+            color: var(--amber);
+            padding: 9px 12px;
+            border-radius: 10px;
+            font-size: 12px;
+            line-height: 1.4;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
         }
         .guest-upgrade-btn {
-            background: var(--amber); color: #fff; padding: 4px 10px; border-radius: 6px;
-            text-decoration: none; font-weight: 700; font-size: 11px;
+            background: var(--amber);
+            color: #fff;
+            padding: 5px 10px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 11px;
+            white-space: nowrap;
         }
 
         /* 4-TAB NAVIGATION BAR */
         .nav-tabs {
-            display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
-            background: var(--card); border: 1px solid var(--border);
-            padding: 5px; border-radius: 12px; margin-bottom: 12px;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 6px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 5px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            width: 100%;
         }
         .tab-trigger {
-            border: none; background: transparent; color: var(--muted);
-            padding: 9px 8px; border-radius: 9px; font-size: 12px; font-weight: 700;
-            cursor: pointer; transition: 0.2s; display: flex; align-items: center; justify-content: center; gap: 6px;
+            border: none;
+            background: transparent;
+            color: var(--muted);
+            padding: 9px 6px;
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            text-align: center;
+            line-height: 1.25;
+            min-width: 0;
         }
         .tab-trigger:hover { background: var(--card-sub); color: var(--text); }
         .tab-trigger.active {
             background: linear-gradient(135deg, #0f766e, #0d9488);
-            color: #fff; box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
         }
         .pill-count {
-            background: #ef4444; color: #fff; font-size: 10px; padding: 1px 6px; border-radius: 999px;
+            background: #ef4444;
+            color: #fff;
+            font-size: 10px;
+            padding: 1px 6px;
+            border-radius: 999px;
         }
 
-        .tab-pane { display: none; animation: fadeIn 0.2s ease; }
+        .tab-pane { display: none; animation: fadeIn 0.2s ease; width: 100%; }
         .tab-pane.active { display: block; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
         /* KPI CARDS */
-        .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 12px; }
-        .kpi-card {
-            background: var(--card); border: 1px solid var(--border);
-            border-radius: 12px; padding: 12px 14px; transition: transform 0.15s;
+        .kpi-row {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+            margin-bottom: 12px;
         }
-        .kpi-card:hover { transform: translateY(-2px); }
-        .kpi-lbl { font-size: 11px; color: var(--muted); font-weight: 600; display: block; margin-bottom: 3px; }
-        .kpi-num { font-size: 17px; font-weight: 800; }
+        .kpi-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px 13px;
+            min-width: 0;
+        }
+        .kpi-lbl {
+            font-size: 11px;
+            color: var(--muted);
+            font-weight: 600;
+            display: block;
+            margin-bottom: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .kpi-num {
+            font-size: 17px;
+            font-weight: 800;
+            display: block;
+            word-break: break-word;
+        }
 
-        /* DESKTOP SPLIT LAYOUT */
-        .grid-main { display: grid; grid-template-columns: 365px 1fr; gap: 12px; align-items: start; }
-        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
-        .stack { display: flex; flex-direction: column; gap: 12px; }
+        /* RESPONSIVE GRID DENGAN URUTAN PRIORITAS (SUMBER DANA -> RIWAYAT TRANSAKSI) */
+        .grid-main {
+            display: grid;
+            grid-template-columns: 365px minmax(0, 1fr);
+            grid-template-areas:
+                "wallets tx"
+                "budget  tx"
+                "donut   tx";
+            gap: 12px;
+            align-items: start;
+            width: 100%;
+        }
+        .area-wallets { grid-area: wallets; min-width: 0; }
+        .area-tx      { grid-area: tx;      min-width: 0; }
+        .area-budget  { grid-area: budget;  min-width: 0; }
+        .area-donut   { grid-area: donut;   min-width: 0; }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            align-items: start;
+        }
 
         .card {
-            background: var(--card); border: 1px solid var(--border);
-            border-radius: 14px; padding: 14px 16px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 14px 15px;
+            width: 100%;
+            min-width: 0;
         }
         .card-head {
-            display: flex; justify-content: space-between; align-items: center;
-            margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--border); gap: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+            gap: 8px;
         }
-        .card-title { margin: 0; font-size: 13px; font-weight: 800; }
+        .card-title { margin: 0; font-size: 13.5px; font-weight: 800; }
 
         /* WALLET CHIPS */
-        .wallet-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
-        .w-box {
-            background: var(--card-sub); border: 1px solid var(--border);
-            border-radius: 10px; padding: 8px 9px; border-top: 3px solid var(--primary);
-            cursor: pointer; transition: 0.15s; text-align: left;
+        .wallet-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 7px;
         }
-        .w-box:hover { border-color: var(--primary); transform: translateY(-2px); }
-        .w-name { font-size: 10px; color: var(--muted); font-weight: 700; display: flex; justify-content: space-between; }
-        .w-bal { font-size: 12px; font-weight: 800; margin-top: 3px; display: block; }
-        .w-hint { font-size: 10px; color: var(--muted); margin-top: 6px; display: block; }
+        .w-box {
+            background: var(--card-sub);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 8px 8px;
+            border-top: 3px solid var(--primary);
+            cursor: pointer;
+            transition: 0.15s;
+            text-align: left;
+            min-width: 0;
+        }
+        .w-box:hover { border-color: var(--primary); transform: translateY(-1px); }
+        .w-name {
+            font-size: 10px;
+            color: var(--muted);
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            gap: 3px;
+        }
+        .w-name span:first-child {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .w-bal {
+            font-size: 12px;
+            font-weight: 800;
+            margin-top: 4px;
+            display: block;
+            word-break: break-word;
+        }
+        .w-hint { font-size: 10.5px; color: var(--muted); margin-top: 7px; display: block; }
 
         /* PROGRESS BAR */
         .bar-track { width: 100%; height: 9px; background: var(--border); border-radius: 999px; overflow: hidden; margin: 7px 0; }
         .bar-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
-        .sub-meta { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
+        .sub-meta { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); gap: 6px; flex-wrap: wrap; }
         .insight-pill {
-            margin-top: 8px; padding: 7px 10px; border-radius: 8px; font-size: 11px;
-            background: var(--indigo-soft); color: var(--indigo); font-weight: 600;
+            margin-top: 8px; padding: 8px 10px; border-radius: 8px; font-size: 11px;
+            background: var(--indigo-soft); color: var(--indigo); font-weight: 600; line-height: 1.35;
         }
 
         /* INTERACTIVE SVG DONUT */
-        .donut-area { display: flex; align-items: center; gap: 14px; position: relative; }
+        .donut-area { display: flex; align-items: center; gap: 14px; }
         .donut-center-tip {
-            font-size: 11px; color: var(--muted); margin-top: 6px; min-height: 16px; font-weight: 600;
+            font-size: 11px; color: var(--muted); margin-top: 7px; min-height: 16px; font-weight: 600;
         }
-        .legend-col { flex: 1; display: flex; flex-direction: column; gap: 5px; font-size: 11px; }
-        .leg-row { display: flex; justify-content: space-between; align-items: center; cursor: pointer; padding: 2px 4px; border-radius: 5px; }
+        .legend-col { flex: 1; display: flex; flex-direction: column; gap: 5px; font-size: 11px; min-width: 0; }
+        .leg-row { display: flex; justify-content: space-between; align-items: center; cursor: pointer; padding: 2px 4px; border-radius: 5px; gap: 6px; }
         .leg-row:hover { background: var(--card-sub); }
-        .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 6px; }
+        .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 6px; flex-shrink: 0; }
 
         /* FORMS & INPUTS */
         .inp {
-            width: 100%; padding: 8px 10px; border: 1px solid var(--border);
-            background: var(--card-sub); color: var(--text); border-radius: 8px;
-            font-size: 12px; outline: none;
+            width: 100%;
+            min-width: 0;
+            padding: 8px 10px;
+            border: 1px solid var(--border);
+            background: var(--card-sub);
+            color: var(--text);
+            border-radius: 8px;
+            font-size: 12px;
+            outline: none;
         }
         .inp:focus { border-color: var(--primary); }
         .btn {
-            border: none; border-radius: 8px; padding: 8px 13px; font-size: 12px;
-            font-weight: 700; cursor: pointer; transition: 0.15s; text-decoration: none; display: inline-block; text-align: center;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.15s;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            white-space: nowrap;
         }
         .btn-primary { background: var(--primary); color: #fff; }
         .btn-indigo { background: var(--indigo); color: #fff; }
@@ -188,32 +394,102 @@
         .btn-outline { background: var(--card-sub); border: 1px solid var(--border); color: var(--text); padding: 4px 8px; font-size: 11px; }
         .btn-del { color: var(--red); }
 
-        .tx-form { display: grid; grid-template-columns: 120px 1fr 115px 115px 105px 105px auto; gap: 7px; margin-bottom: 10px; }
+        .tx-filter-bar {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+        .tx-form {
+            display: grid;
+            grid-template-columns: 122px 1fr 115px 115px 105px 105px auto;
+            gap: 7px;
+            margin-bottom: 12px;
+        }
 
-        /* TABLE SCROLLABLE */
-        .scroll-box { max-height: 335px; overflow-y: auto; border: 1px solid var(--border); border-radius: 10px; }
+        /* TABLE DESKTOP & CARD MOBILE UNTUK RIWAYAT TRANSAKSI */
+        .scroll-box {
+            max-height: 410px;
+            overflow-y: auto;
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
         table { width: 100%; border-collapse: collapse; }
-        th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--border); font-size: 12px; }
+        th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--border); font-size: 12px; }
         th { background: var(--card-sub); position: sticky; top: 0; color: var(--muted); font-weight: 700; z-index: 4; }
-        .badge { padding: 3px 8px; border-radius: 999px; font-size: 10px; font-weight: 700; }
+        .badge { padding: 3px 8px; border-radius: 999px; font-size: 10px; font-weight: 700; display: inline-block; }
         .b-in { background: var(--green-soft); color: var(--green); }
         .b-out { background: var(--red-soft); color: var(--red); }
         .b-trf { background: var(--indigo-soft); color: var(--indigo); }
         .b-warn { background: var(--amber-soft); color: var(--amber); }
 
+        /* TAMPILAN KARTU RIWAYAT KHUSUS HP */
+        .tx-mobile-list {
+            display: none;
+            flex-direction: column;
+            gap: 8px;
+            max-height: 380px;
+            overflow-y: auto;
+        }
+        .tx-m-card {
+            background: var(--card-sub);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 11px;
+        }
+        .tx-m-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+        }
+        .tx-m-title {
+            font-size: 12.5px;
+            font-weight: 700;
+            line-height: 1.3;
+            word-break: break-word;
+        }
+        .tx-m-sub {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 3px;
+        }
+        .tx-m-nom {
+            font-size: 13px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+        .tx-m-bot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 8px;
+            padding-top: 7px;
+            border-top: 1px dashed var(--border);
+            gap: 6px;
+        }
+
         /* GOAL CARDS (TABUNGAN) */
-        .goal-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(295px, 1fr)); gap: 10px; max-height: 440px; overflow-y: auto; }
+        .goal-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 285px), 1fr));
+            gap: 10px;
+            max-height: 460px;
+            overflow-y: auto;
+        }
         .goal-card {
-            background: var(--card-sub); border: 1px solid var(--border);
-            border-radius: 12px; padding: 12px 14px;
+            background: var(--card-sub);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px 14px;
         }
         .est-badge {
             margin-top: 7px; font-size: 11px; padding: 5px 8px; border-radius: 7px;
             background: var(--primary-soft); color: var(--primary); font-weight: 600;
         }
 
-        /* LIST ITEMS (TAGIHAN & KASBON DENGAN PROGRESS CICILAN) */
-        .item-list { display: flex; flex-direction: column; gap: 9px; max-height: 390px; overflow-y: auto; }
+        /* LIST ITEMS (TAGIHAN & KASBON) */
+        .item-list { display: flex; flex-direction: column; gap: 9px; max-height: 410px; overflow-y: auto; }
         .list-card {
             background: var(--card-sub); border: 1px solid var(--border);
             border-radius: 11px; padding: 11px 13px;
@@ -224,12 +500,13 @@
         /* MODAL */
         .modal-bg {
             display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
-            backdrop-filter: blur(3px); z-index: 50; align-items: center; justify-content: center; padding: 16px;
+            backdrop-filter: blur(3px); z-index: 50; align-items: center; justify-content: center; padding: 14px;
         }
         .modal-bg.open { display: flex; }
         .modal-box {
             background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-            width: 100%; max-width: 400px; padding: 20px; box-shadow: 0 25px 45px rgba(0,0,0,0.2);
+            width: 100%; max-width: 400px; max-height: 90vh; overflow-y: auto;
+            padding: 18px; box-shadow: 0 25px 45px rgba(0,0,0,0.2);
         }
         .modal-box h3 { margin: 0 0 14px; font-size: 15px; }
         .fg { margin-bottom: 11px; }
@@ -239,33 +516,60 @@
 
         /* TOAST */
         .toast {
-            position: fixed; bottom: 18px; right: 18px; background: #0f172a; color: #fff;
-            padding: 10px 16px; border-radius: 10px; font-size: 12px; font-weight: 700;
+            position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+            background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 10px;
+            font-size: 12px; font-weight: 700; max-width: 92vw; text-align: center;
             box-shadow: 0 10px 25px rgba(0,0,0,0.25); z-index: 60; animation: fadeToast 3.5s forwards;
         }
         @keyframes fadeToast { 0%, 82% { opacity: 1; } 100% { opacity: 0; pointer-events: none; } }
 
-        /* RESPONSIVE HP */
+        /* ==================================================== */
+        /* RESPONSIVE KHUSUS LAYAR HP & TABLET                  */
+        /* ==================================================== */
         @media (max-width: 960px) {
-            .wrap { padding: 10px 12px; }
-            .kpi-row { grid-template-columns: repeat(2, 1fr); gap: 8px; }
-            .kpi-num { font-size: 14px; }
-            .nav-tabs { gap: 4px; padding: 4px; }
-            .tab-trigger { font-size: 11px; padding: 8px 4px; flex-direction: column; gap: 2px; }
-            .grid-main, .grid-2 { grid-template-columns: 1fr; }
-            .tx-form { grid-template-columns: 1fr 1fr; }
+            .wrap { padding: 10px 12px 24px; }
+            .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+            .kpi-num { font-size: 14.5px; }
+
+            /* Urutan Mobile: Multi-Dompet -> Langsung Catat & Riwayat Transaksi -> Budget -> Donut */
+            .grid-main {
+                grid-template-columns: minmax(0, 1fr);
+                grid-template-areas:
+                    "wallets"
+                    "tx"
+                    "budget"
+                    "donut";
+            }
+            .grid-2 { grid-template-columns: minmax(0, 1fr); }
+            .tx-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .tx-form .span-all { grid-column: span 2; }
-            .scroll-box { max-height: 240px; }
+        }
+
+        @media (max-width: 768px) {
+            .navbar { padding: 9px 12px; gap: 6px; }
             .brand-name { display: none; }
+            .role-tag { max-width: 96px; font-size: 10.5px; padding: 4px 8px; }
+            .month-select { max-width: 104px; font-size: 11px; padding: 5px 6px; }
+            .nav-btn { font-size: 11px; padding: 5px 8px; }
+
+            .nav-tabs { gap: 4px; padding: 4px; }
+            .tab-trigger { font-size: 11px; padding: 8px 3px; flex-direction: column; gap: 2px; }
+
+            .tx-filter-bar { width: 100%; }
+            .tx-filter-bar input { flex: 1; }
+
+            /* Di HP gunakan kartu transaksi yang rapi tanpa tabel melebar */
+            .scroll-box { display: none; }
+            .tx-mobile-list { display: flex; }
         }
 
         /* PRINT PDF MODE */
         @media print {
-            .navbar, .guest-banner, .nav-tabs, .no-print { display: none !important; }
+            .navbar, .guest-banner, .nav-tabs, .no-print, .tx-mobile-list { display: none !important; }
             .tab-pane { display: block !important; }
+            .scroll-box { display: block !important; max-height: none; overflow: visible; }
             body { background: #fff; color: #000; }
             .card { border: 1px solid #ccc; box-shadow: none; margin-bottom: 12px; }
-            .scroll-box { max-height: none; overflow: visible; }
         }
     </style>
 </head>
@@ -283,9 +587,9 @@
     <div class="nav-actions">
         <form method="GET" action="/" style="margin:0;">
             <input type="hidden" name="tab" value="<%= activeTab %>">
-            <select name="bulan" class="month-select" onchange="this.form.submit()">
+            <select name="bulan" class="month-select" onchange="this.form.submit()" aria-label="Pilih Periode Bulan">
                 <% availableMonths.forEach(m => { %>
-                    <option value="<%= m %>" <%= m === selectedMonth ? 'selected' : '' %>>Periode: <%= m %></option>
+                    <option value="<%= m %>" <%= m === selectedMonth ? 'selected' : '' %>><%= m %></option>
                 <% }) %>
             </select>
         </form>
@@ -297,8 +601,8 @@
 <div class="wrap">
     <% if (user.isGuest) { %>
     <div class="guest-banner">
-        <span><strong>Mode Guest Aktif:</strong> Data hanya disimpan sementara dan akan hilang saat keluar.</span>
-        <a href="/auth?mode=register&upgrade=1" class="guest-upgrade-btn">Simpan Permanen (Daftar Akun)</a>
+        <span><strong>Mode Guest Aktif:</strong> Data sementara & hilang saat keluar.</span>
+        <a href="/auth?mode=register&upgrade=1" class="guest-upgrade-btn">Simpan Permanen (Daftar)</a>
     </div>
     <% } %>
 
@@ -325,6 +629,7 @@
     <!-- TAB 1: RINGKASAN, MULTI-DOMPET, & TRANSAKSI          -->
     <!-- ==================================================== -->
     <div id="pane-ringkasan" class="tab-pane <%= activeTab === 'ringkasan' ? 'active' : '' %>">
+        <!-- 4 Kartu KPI -->
         <div class="kpi-row">
             <div class="kpi-card">
                 <span class="kpi-lbl">Pemasukan (<%= selectedMonth %>)</span>
@@ -345,65 +650,33 @@
         </div>
 
         <div class="grid-main">
-            <!-- KIRI: Multi-Dompet, Budget, & Grafik Interaktif -->
-            <div class="stack">
-                <div class="card">
-                    <div class="card-head">
-                        <h3 class="card-title">Sumber Dana (Multi-Dompet)</h3>
-                        <div style="display:flex;gap:5px;" class="no-print">
-                            <button type="button" class="btn btn-outline" onclick="openAdjustWallet(1, <%= walletBalances[1] || 0 %>)">Ubah Saldo</button>
-                            <button type="button" class="btn btn-soft" onclick="openModal('modalTransfer')">⇄ Transfer</button>
-                        </div>
+            <!-- 1. SUMBER DANA (MULTI-DOMPET) -->
+            <div class="card area-wallets">
+                <div class="card-head">
+                    <h3 class="card-title">Sumber Dana (Multi-Dompet)</h3>
+                    <div style="display:flex;gap:5px;" class="no-print">
+                        <button type="button" class="btn btn-outline" onclick="openAdjustWallet(1, <%= walletBalances[1] || 0 %>)">Ubah Saldo</button>
+                        <button type="button" class="btn btn-soft" onclick="openModal('modalTransfer')">⇄ Transfer</button>
                     </div>
-                    <div class="wallet-grid">
-                        <% wallets.forEach(w => { const bal = walletBalances[w.id] || 0; %>
-                        <button type="button" class="w-box" style="border-top-color:<%= w.warna %>;" onclick="openAdjustWallet(<%= w.id %>, <%= bal %>)" title="Klik untuk ubah saldo <%= w.nama %>">
-                            <span class="w-name"><%= w.nama %> <span>✎</span></span>
-                            <span class="w-bal">Rp <%= bal.toLocaleString('id-ID') %></span>
-                        </button>
-                        <% }) %>
-                    </div>
-                    <span class="w-hint no-print">Klik salah satu kotak dompet untuk mengisi atau mengubah saldonya.</span>
                 </div>
-
-                <div class="card">
-                    <div class="card-head">
-                        <h3 class="card-title">Batas Pengeluaran Bulanan</h3>
-                        <button type="button" class="btn btn-soft no-print" onclick="openModal('modalBudget')">Atur Limit</button>
-                    </div>
-                    <%
-                        const bPct = Math.min(100, Math.round((keluarBulanIni / budgetLimit) * 100));
-                        const bCol = bPct > 90 ? 'var(--red)' : (bPct > 70 ? 'var(--amber)' : 'var(--green)');
-                    %>
-                    <div class="sub-meta">
-                        <span>Terpakai: <strong>Rp <%= keluarBulanIni.toLocaleString('id-ID') %></strong></span>
-                        <span>Limit: Rp <%= budgetLimit.toLocaleString('id-ID') %> (<%= bPct %>%)</span>
-                    </div>
-                    <div class="bar-track">
-                        <div class="bar-fill" style="width:<%= bPct %>%; background:<%= bCol %>;"></div>
-                    </div>
-                    <div class="insight-pill"><%= momInsight %></div>
+                <div class="wallet-grid">
+                    <% wallets.forEach(w => { const bal = walletBalances[w.id] || 0; %>
+                    <button type="button" class="w-box" style="border-top-color:<%= w.warna %>;" onclick="openAdjustWallet(<%= w.id %>, <%= bal %>)" title="Klik untuk ubah saldo <%= w.nama %>">
+                        <span class="w-name"><span><%= w.nama %></span> <span>✎</span></span>
+                        <span class="w-bal">Rp <%= bal.toLocaleString('id-ID') %></span>
+                    </button>
+                    <% }) %>
                 </div>
-
-                <div class="card">
-                    <div class="card-head">
-                        <h3 class="card-title">Proporsi Pengeluaran</h3>
-                    </div>
-                    <div class="donut-area">
-                        <svg width="86" height="86" viewBox="0 0 36 36" id="donutSvg"></svg>
-                        <div class="legend-col" id="donutLegend"></div>
-                    </div>
-                    <div class="donut-center-tip" id="donutHoverInfo">Arahkan kursor / ketuk kategori untuk detail nominal</div>
-                </div>
+                <span class="w-hint no-print">Klik salah satu kotak dompet untuk mengisi atau mengubah saldonya.</span>
             </div>
 
-            <!-- KANAN: Input Cepat & Tabel Riwayat -->
-            <div class="card">
+            <!-- 2. CATAT & RIWAYAT TRANSAKSI (TEPAT DI BAWAH SUMBER DANA PADA HP & DI SAMPING PADA LAPTOP) -->
+            <div class="card area-tx">
                 <div class="card-head">
                     <h3 class="card-title">Catat & Riwayat Transaksi (<%= selectedMonth %>)</h3>
-                    <div style="display:flex;gap:6px;" class="no-print">
-                        <input type="text" id="liveSearch" onkeyup="filterTx()" placeholder="Cari catatan..." class="inp" style="width:145px;padding:5px 8px;">
-                        <select id="liveType" onchange="filterTx()" class="inp" style="width:auto;padding:5px 8px;">
+                    <div class="tx-filter-bar no-print">
+                        <input type="text" id="liveSearch" onkeyup="filterTx()" placeholder="Cari catatan..." class="inp" style="padding:6px 9px;">
+                        <select id="liveType" onchange="filterTx()" class="inp" style="width:auto;padding:6px 8px;">
                             <option value="">Semua</option>
                             <option value="Pemasukan">Masuk</option>
                             <option value="Pengeluaran">Keluar</option>
@@ -414,9 +687,10 @@
                     </div>
                 </div>
 
+                <!-- Form Input Transaksi -->
                 <form method="POST" action="/transaksi/tambah" class="tx-form no-print">
                     <input type="date" name="tanggal" value="<%= hariIni %>" class="inp" required>
-                    <input type="text" name="keterangan" placeholder="Keterangan (misal: Uang saku)" class="inp span-all" required>
+                    <input type="text" name="keterangan" placeholder="Keterangan (misal: Makan / Uang saku)" class="inp span-all" required>
                     <select name="walletId" class="inp">
                         <% wallets.forEach(w => { %>
                             <option value="<%= w.id %>"><%= w.nama %></option>
@@ -434,10 +708,11 @@
                         <option value="Pengeluaran">Pengeluaran</option>
                         <option value="Pemasukan">Pemasukan</option>
                     </select>
-                    <input type="number" name="nominal" min="1" placeholder="Nominal" class="inp" required>
-                    <button type="submit" class="btn btn-primary span-all">+ Simpan</button>
+                    <input type="number" name="nominal" min="1" placeholder="Nominal (Rp)" class="inp" required>
+                    <button type="submit" class="btn btn-primary span-all">+ Simpan Transaksi</button>
                 </form>
 
+                <!-- Tampilan Tabel untuk Layar Laptop / Desktop -->
                 <div class="scroll-box">
                     <table id="txTable">
                         <thead>
@@ -452,7 +727,7 @@
                         </thead>
                         <tbody>
                             <% if (transactions.length === 0) { %>
-                            <tr><td colspan="6" style="text-align:center;color:var(--muted);padding:24px;">Belum ada transaksi. Silakan tambah pemasukan/pengeluaran atau atur saldo dompet.</td></tr>
+                            <tr><td colspan="6" style="text-align:center;color:var(--muted);padding:24px;">Belum ada transaksi. Silakan catat pemasukan/pengeluaran atau atur saldo dompet.</td></tr>
                             <% } %>
                             <% transactions.forEach(t => { 
                                 const wObj = wallets.find(w => w.id === t.walletId);
@@ -478,6 +753,75 @@
                         </tbody>
                     </table>
                 </div>
+
+                <!-- Tampilan Kartu Rapi Khusus Layar HP (Anti Melebar) -->
+                <div class="tx-mobile-list" id="txMobileList">
+                    <% if (transactions.length === 0) { %>
+                        <div style="text-align:center;color:var(--muted);font-size:12px;padding:18px;border:1px dashed var(--border);border-radius:10px;">
+                            Belum ada transaksi. Silakan catat pemasukan/pengeluaran atau atur saldo dompet.
+                        </div>
+                    <% } %>
+                    <% transactions.forEach(t => { 
+                        const wObj = wallets.find(w => w.id === t.walletId);
+                        const isPlus = (t.jenis === 'Pemasukan' || t.jenis === 'Tabungan Keluar');
+                        const isMinus = (t.jenis === 'Pengeluaran');
+                        const badgeClass = isPlus ? 'b-in' : (isMinus ? 'b-out' : 'b-trf');
+                        const nomColor = isPlus ? 'var(--green)' : (isMinus ? 'var(--red)' : 'var(--indigo)');
+                    %>
+                    <div class="tx-m-card" data-search="<%= (t.keterangan + ' ' + t.kategori).toLowerCase() %>" data-jenis="<%= t.jenis %>">
+                        <div class="tx-m-top">
+                            <div style="min-width:0;">
+                                <div class="tx-m-title"><%= t.keterangan %></div>
+                                <div class="tx-m-sub"><%= t.tanggal.split('-').reverse().join('/') %> • <%= wObj ? wObj.nama : '-' %> • <%= t.kategori %></div>
+                            </div>
+                            <div class="tx-m-nom" style="color:<%= nomColor %>;">
+                                <%= isPlus ? '+' : (isMinus ? '-' : '') %>Rp <%= t.nominal.toLocaleString('id-ID') %>
+                            </div>
+                        </div>
+                        <div class="tx-m-bot">
+                            <span class="badge <%= badgeClass %>"><%= t.jenis %></span>
+                            <div style="display:flex;gap:5px;">
+                                <% if (t.jenis === 'Pemasukan' || t.jenis === 'Pengeluaran') { %>
+                                <button type="button" class="btn btn-outline" onclick='openEditModal(<%- JSON.stringify(t) %>)'>Edit</button>
+                                <% } %>
+                                <a href="/transaksi/hapus/<%= t.id %>" class="btn btn-outline btn-del" onclick="return confirm('Hapus catatan riwayat ini?')">Hapus</a>
+                            </div>
+                        </div>
+                    </div>
+                    <% }) %>
+                </div>
+            </div>
+
+            <!-- 3. BATAS PENGELUARAN BULANAN -->
+            <div class="card area-budget">
+                <div class="card-head">
+                    <h3 class="card-title">Batas Pengeluaran Bulanan</h3>
+                    <button type="button" class="btn btn-soft no-print" onclick="openModal('modalBudget')">Atur Limit</button>
+                </div>
+                <%
+                    const bPct = Math.min(100, Math.round((keluarBulanIni / budgetLimit) * 100));
+                    const bCol = bPct > 90 ? 'var(--red)' : (bPct > 70 ? 'var(--amber)' : 'var(--green)');
+                %>
+                <div class="sub-meta">
+                    <span>Terpakai: <strong>Rp <%= keluarBulanIni.toLocaleString('id-ID') %></strong></span>
+                    <span>Limit: Rp <%= budgetLimit.toLocaleString('id-ID') %> (<%= bPct %>%)</span>
+                </div>
+                <div class="bar-track">
+                    <div class="bar-fill" style="width:<%= bPct %>%; background:<%= bCol %>;"></div>
+                </div>
+                <div class="insight-pill"><%= momInsight %></div>
+            </div>
+
+            <!-- 4. PROPORSI PENGELUARAN (GRAFIK DONUT) -->
+            <div class="card area-donut">
+                <div class="card-head">
+                    <h3 class="card-title">Proporsi Pengeluaran</h3>
+                </div>
+                <div class="donut-area">
+                    <svg width="84" height="84" viewBox="0 0 36 36" id="donutSvg" style="flex-shrink:0;"></svg>
+                    <div class="legend-col" id="donutLegend"></div>
+                </div>
+                <div class="donut-center-tip" id="donutHoverInfo">Arahkan kursor / ketuk kategori untuk detail nominal</div>
             </div>
         </div>
     </div>
@@ -494,7 +838,7 @@
 
             <div class="goal-cards">
                 <% if (savingsGoals.length === 0) { %>
-                    <div style="color:var(--muted);font-size:12px;padding:20px;">Belum ada target nabung. Klik tombol <strong>+ Buat Target Nabung</strong> untuk mulai menargetkan barang impianmu.</div>
+                    <div style="color:var(--muted);font-size:12px;padding:16px;">Belum ada target nabung. Klik tombol <strong>+ Buat Target Nabung</strong> untuk mulai menargetkan barang impianmu.</div>
                 <% } %>
                 <% savingsGoals.forEach(g => { 
                     const pct = Math.min(100, Math.round((g.terkumpul / g.target) * 100));
@@ -556,7 +900,7 @@
     <!-- ==================================================== -->
     <div id="pane-tagihan" class="tab-pane <%= activeTab === 'tagihan' ? 'active' : '' %>">
         <div class="grid-2">
-            <!-- KIRI: Tagihan Rutin (Bisa Cicil / Bayar Bertahap) -->
+            <!-- KIRI: Tagihan Rutin -->
             <div class="card">
                 <div class="card-head">
                     <h3 class="card-title">Pengingat Tagihan Rutin</h3>
@@ -610,7 +954,7 @@
                 </div>
             </div>
 
-            <!-- KANAN: Catatan Utang & Piutang Teman (Bisa Tambah & Cicil Bertahap) -->
+            <!-- KANAN: Catatan Utang & Piutang Teman -->
             <div class="card">
                 <div class="card-head">
                     <h3 class="card-title">Catatan Utang & Piutang Teman</h3>
@@ -838,7 +1182,7 @@
     </div>
 </div>
 
-<!-- Modal Buat Target Nabung (Dengan Pilihan Sumber Dompet jika ada Setoran Awal) -->
+<!-- Modal Buat Target Nabung -->
 <div class="modal-bg" id="modalNewGoal">
     <div class="modal-box">
         <h3>Buat Target Nabung Baru</h3>
@@ -861,7 +1205,7 @@
     </div>
 </div>
 
-<!-- Modal Setor Tabungan (+ Pilih Sumber Dompet) -->
+<!-- Modal Setor Tabungan -->
 <div class="modal-bg" id="modalSetor">
     <div class="modal-box">
         <h3 id="setorTitle">Setor Tabungan</h3>
@@ -889,7 +1233,7 @@
     </div>
 </div>
 
-<!-- Modal Tarik / Ambil Kembali Uang Tabungan (+ Pilih Dompet Tujuan) -->
+<!-- Modal Tarik / Ambil Uang Tabungan -->
 <div class="modal-bg" id="modalTarik">
     <div class="modal-box">
         <h3 id="tarikTitle">Ambil Uang Tabungan</h3>
@@ -951,7 +1295,7 @@
     </div>
 </div>
 
-<!-- Modal Bayar Tagihan (Bertahap / Lunas + Pilih Dompet) -->
+<!-- Modal Bayar Tagihan -->
 <div class="modal-bg" id="modalPayBill">
     <div class="modal-box">
         <h3 id="payBillTitle">Bayar Tagihan</h3>
@@ -978,7 +1322,7 @@
     </div>
 </div>
 
-<!-- Modal Tambah Utang / Piutang Teman (+ Pilih Dompet) -->
+<!-- Modal Tambah Utang / Piutang Teman -->
 <div class="modal-bg" id="modalNewDebt">
     <div class="modal-box">
         <h3>Catat Utang / Piutang Teman</h3>
@@ -1008,7 +1352,7 @@
     </div>
 </div>
 
-<!-- Modal Tambah Nominal Utang / Piutang yang Sudah Ada -->
+<!-- Modal Tambah Nominal Utang / Piutang -->
 <div class="modal-bg" id="modalTopupDebt">
     <div class="modal-box">
         <h3 id="topupDebtTitle">Tambah Nominal Kasbon</h3>
@@ -1114,7 +1458,6 @@
         openModal('modalEdit');
     }
 
-    // Target Nabung: Setor & Tarik
     function openSetorModal(id, nama, sisa) {
         document.getElementById('setorTitle').textContent = 'Setor Tabungan: ' + nama;
         document.getElementById('setorSub').textContent = 'Sisa kekurangan: Rp ' + sisa.toLocaleString('id-ID');
@@ -1145,7 +1488,6 @@
         openModal('modalCairkan');
     }
 
-    // Tagihan Rutin: Bayar Bertahap
     function openBayarBill(id, nama, sisa) {
         document.getElementById('payBillTitle').textContent = `Bayar Tagihan: ${nama}`;
         document.getElementById('payBillSub').textContent = `Sisa tagihan: Rp ${sisa.toLocaleString('id-ID')} (Bisa cicil sebagian)`;
@@ -1158,7 +1500,6 @@
         openModal('modalPayBill');
     }
 
-    // Kasbon: Tambah Nominal & Cicil Pelunasan
     function openTopupDebt(id, teman, tipe) {
         document.getElementById('topupDebtTitle').textContent = `Tambah ${tipe} — ${teman}`;
         document.getElementById('topupDebtWalletLbl').textContent = tipe === 'Piutang' ? 'Ambil tambahan dana dari Dompet:' : 'Masukkan tambahan pinjaman ke Dompet:';
@@ -1179,14 +1520,14 @@
         openModal('modalPayDebt');
     }
 
-    // 4. Live Search & Filter
+    // 4. Live Search & Filter (Sinkron untuk Tabel Laptop & Kartu HP)
     function filterTx() {
         const q = document.getElementById('liveSearch').value.toLowerCase();
         const j = document.getElementById('liveType').value;
-        document.querySelectorAll('#txTable tbody tr[data-search]').forEach(row => {
-            const okQ = row.dataset.search.includes(q);
-            const okJ = !j || row.dataset.jenis === j;
-            row.style.display = (okQ && okJ) ? '' : 'none';
+        document.querySelectorAll('#txTable tbody tr[data-search], #txMobileList .tx-m-card[data-search]').forEach(el => {
+            const okQ = el.dataset.search.includes(q);
+            const okJ = !j || el.dataset.jenis === j;
+            el.style.display = (okQ && okJ) ? '' : 'none';
         });
     }
 
